@@ -2,7 +2,7 @@
 
 Aplikacja do nauki **aplikacji okienkowych WPF i C#** z grywalizacją i kapibarą Kapi. Bliźniacza część serii po **KapiPasta - C#** – ta sama kapibara, system XP, odznak, etapów nauki i panelu nauczyciela, ale **wszystkie przykłady i zadania to okna WPF (XAML + code-behind)**, bez aplikacji konsolowych.
 
-Wygląda jak IDE – do wyboru **Visual Studio** albo **Visual Studio Code** (jasny/ciemny motyw przełączany samymi ikonami) – i ma 11 działów, 35 lekcji i 276 zadań (PL + EN, przełącznik PL | EN). Okna uruchamiają się naprawdę, w przeglądarce, w symulatorze **KapiWPF**, a projektant okien **KapiStudio** (CappyCoder WPF) pozwala przeciągać kontrolki z przybornika.
+Wygląda jak IDE – do wyboru **Visual Studio** albo **Visual Studio Code** (jasny/ciemny motyw przełączany samymi ikonami) – i ma 11 działów, 35 lekcji i 328 zadań (w każdym dziale co najmniej 10 zadań na poziomie Mistrz) (PL + EN, przełącznik PL | EN). Okna uruchamiają się naprawdę, w przeglądarce, w symulatorze **KapiWPF**, a projektant okien **KapiStudio** (CappyCoder WPF) pozwala przeciągać kontrolki z przybornika.
 
 To statyczna strona: bez serwera, bez bazy i bez kroku budowania w przeglądarce. Wystarczy GitHub Pages.
 
@@ -17,7 +17,8 @@ To statyczna strona: bez serwera, bez bazy i bez kroku budowania w przeglądarce
 - **Klimaty grywalizacji:** 📐 Architekt, 🏁 Rajdowcy, 🧵 Krawiec (nazwy działów, lekcji i poziomów, strój Kapi, tła edytora, konfetti).
 - **Typy zadań:** „Co pokaże okno?” (opcje sprawdzone przez uruchomienie okna), uzupełnianie luk (C# i XAML), znajdowanie błędu (kompilacja, wyjątek, błąd logiczny, XAML), pisanie kodu okna (sprawdzane automatycznie klikaniem, wpisywaniem, wyborem itd.).
 - **Przykłady:** każdy z animowaną sceną z Kapi, przyciskiem ▶ Uruchom (działające okno), ✏️ (do placu zabaw) i 🎨 (do projektanta).
-- **Plac zabaw + KapiStudio:** własne okna XAML + C#; projektant (`studio/index.html`, CappyCoder WPF) z przybornikiem, IntelliSense, listą błędów i debugerem – „Zabierz kod do placu zabaw” przenosi projekt z powrotem.
+- **Plac zabaw + KapiStudio:** własne okna XAML + C#; projektant (`studio/index.html`, CappyCoder WPF) z przybornikiem (kontrolki przeciągasz i przesuwasz myszką jak w Visual Studio), oknem Właściwości, IntelliSense, listą błędów i debugerem. „Zabierz kod do placu zabaw” przenosi projekt z powrotem, a otwarty z zadania – „Wstaw do zadania” wkleja okno prosto do zadania z pisaniem kodu.
+- **Czas i wyjścia z aplikacji:** przy każdym zadaniu tyka licznik ⏱ (liczy się, gdy zadanie jest na ekranie, a aplikacja aktywna; szarzeje, gdy nie liczy) i licznik 👀 wyjść z aplikacji (przełączenie karty, inne okno, zminimalizowanie). Po powrocie uczeń dostaje komunikat. Oba pomiary trafiają do pliku postępu i panelu nauczyciela (kolumny ⏱ i 👀, szczegóły ucznia, CSV).
 - **Postęp i nauczyciel:** zakodowany plik postępu (`WPFKAPI1…`), panel nauczyciela z PIN-em, tabelą klasy, ocenami 1–6, efektami kształcenia i eksportem CSV.
 
 ## Struktura projektu
@@ -35,6 +36,7 @@ js/teacher.js               ← panel nauczyciela
 studio/index.html           ← KapiStudio = CappyCoder WPF (gotowy plik z repozytorium CappyCoder-WPF)
 content/pl/w00_helpers.js   ← pomocniki dwujęzycznej treści (CHB, EX, WO, WE, WF, XF, WB, XB, WK, Q, słownik DICT/PH)
 content/pl/w01…w09_*.js     ← działy napisane od razu po polsku i angielsku
+content/pl/w10_trudne.js    ← dodatkowe zadania na poziomie Mistrz (dopisywane funkcją MORE)
 content/pl/part4_wpf.js, part5_13…15 ← działy WPF wspólne z KapiPasta - C# (EN w content/en/part4*.js)
 content/pl/z_order.js       ← kolejność działów i ich nazwy/ikony w trzech klimatach
 content/en/zz_themes.js     ← angielskie nazwy działów w klimatach
@@ -67,6 +69,7 @@ Nowe działy piszemy funkcją `CHB({...})` z `w00_helpers.js`. Teksty to pary `[
 | `WB(l, kod, linia lub fragment, poprawka, why, { noerr, runtime, cause, expect, q })` | znajdź błąd w code-behind |
 | `WK(l, q, [xaml, cs], [xaml, cs], ui, hint)` | napisz kod okna; `ui` z `«pl|en»` |
 | `Q(l, q, opcje, why)` | zwykły quiz (pierwsza opcja poprawna, kolejność losowana) |
+| `MORE('idLekcji', [zadania])` | dopisuje zadania na końcu istniejącej lekcji (np. `w10_trudne.js`) – ID wcześniejszych zadań się nie zmieniają |
 
 Kod w quizach/lukach/błędach pokazujemy jako klasę `MainWindow` bez `using` i `namespace` (helper `MW(ciało, metody, klasy, pola)`); w zadaniach z pisaniem kodu – pełny plik (`CSF`).
 

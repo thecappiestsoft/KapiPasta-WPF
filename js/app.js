@@ -56,6 +56,9 @@ function timeTick(id) {
   if (TT.id && !(S.done[TT.id] && S.done[TT.id].ok)) { S.time = S.time || {}; S.time[TT.id] = (S.time[TT.id] || 0) + Math.min(now - TT.since, TT_CAP); }
   TT.id = id && !(S.done[id] && S.done[id].ok) ? id : null; TT.since = now;
 }
+// live time of the task on screen (saved time + the current stretch, same 10-min cap as timeTick)
+function liveSec(id) { let ms = (S.time || {})[id] || 0; if (TT.id === id && !document.hidden) ms += Math.min(Date.now() - TT.since, TT_CAP); return Math.floor(ms / 1000); }
+setInterval(() => { const el = document.getElementById('ttimer'); if (!el) return; const id = el.dataset.id; if (S.done[id] && S.done[id].ok) return; el.textContent = '⏱ ' + fmtDur(liveSec(id)); el.classList.toggle('paused', TT.id !== id); }, 1000);
 function taskSec(id) { const d = S.done[id]; if (d && d.sec !== undefined) return d.sec; return Math.round(((S.time || {})[id] || 0) / 1000); }
 function fmtDur(sec) { sec = Math.round(sec || 0); if (sec < 60) return sec + ' s'; const m = Math.floor(sec / 60); if (m < 60) return m + ' min' + (sec % 60 && m < 10 ? ' ' + (sec % 60) + ' s' : ''); return Math.floor(m / 60) + ' h ' + String(m % 60).padStart(2, '0') + ' min'; }
 /* leaving the app during a task (other tab, other window, minimised): counted per task and shown to the teacher */
@@ -481,7 +484,7 @@ function taskView(t, ts) {
   const lang = t.lang || 'cs';
   const fn = lang === 'xaml' ? 'MainWindow.xaml' : lang === 'wcs' ? 'MainWindow.xaml.cs' : 'Program.cs';
   const xctx = t.xaml && lang === 'wcs' ? `<details class="xctx"><summary>${fileIco('a.xaml')} MainWindow.xaml <span class="muted">– ${tr('xamlCtx')}</span></summary>${codeBlock(t.xaml, { title: 'MainWindow.xaml', lang: 'xaml' })}</details>` : '';
-  let h = `<div class="task"><div class="qh">${typeChip(t)}<span class="chip">${tr('q', { i: V.ti + 1, n: ts.length })}</span><span class="chip">${'●'.repeat(t.l)}${'○'.repeat(3 - t.l)}</span>${done ? `<span class="chip" style="color:var(--ok)">✔</span>${taskSec(t.id) ? `<span class="chip" title="${esc(tr('timeSpent'))}">⏱ ${fmtDur(taskSec(t.id))}</span>` : ''}` : ''}</div><div class="qt">${t.q}</div>`;
+  let h = `<div class="task"><div class="qh">${typeChip(t)}<span class="chip">${tr('q', { i: V.ti + 1, n: ts.length })}</span><span class="chip">${'●'.repeat(t.l)}${'○'.repeat(3 - t.l)}</span>${done ? `<span class="chip" style="color:var(--ok)">✔</span>${taskSec(t.id) ? `<span class="chip" title="${esc(tr('timeSpent'))}">⏱ ${fmtDur(taskSec(t.id))}</span>` : ''}` : `<span class="chip ttimer" id="ttimer" data-id="${t.id}" title="${esc(tr('timeLive'))}">⏱ ${fmtDur(liveSec(t.id))}</span>${awayOf(t.id).n ? `<span class="chip" title="${esc(tr('awayLive'))}">👀 ${awayOf(t.id).n}</span>` : ''}`}</div><div class="qt">${t.q}</div>`;
   if (t.t === 'quiz') {
     h += xctx; if (t.code) h += codeBlock(t.code, { title: fn, lang });
     if (t.inp) h += `<div class="muted" style="font-size:12px">⌨️ stdin: <code>${esc(t.inp.replace(/\n/g, ' ⏎ '))}</code></div>`;
@@ -697,12 +700,13 @@ document.addEventListener('click', async e => {
     case 'sbrun': sbRun(); break;
     case 'sbmode': syncEditor(); SB.mode = a; renderMain(); break;
     case 'sbnew': SB.files = { 'MainWindow.xaml': SB_XAML, 'MainWindow.xaml.cs': SB_CS }; SB.ftab = 'MainWindow.xaml'; SB.wpfRun = false; renderMain(); break;
-    case 'studio': { syncEditor(); let files = null;
+    case 'studio': { syncEditor(); let files = null; STUDIO_TASK = null;
       if (a === 'sb') files = SB.files;
-      else if (a === 'task') { const t = curTask(); if (t) files = curFiles(t); }
+      else if (a === 'task') { const t = curTask(); if (t) { files = curFiles(t); STUDIO_TASK = t.id; } }
       else { const L = C[V.ci].lessons[V.li]; const ex = L.ex.filter(x => !x.lvl || x.lvl <= S.stage)[+a]; if (ex && ex.wpf) files = ex.wpf; }
       openStudio(files || SB.files, a); break; }
     case 'studioback': studioBack(); break;
+    case 'studiotask': studioToTask(); break;
     case 'studioclose': closeStudio(); break;
     case 'progress': progressModal(); break;
     case 'resetall': confirmBox(tr('resetQ'), () => { const keep = { lang: S.lang, mode: S.mode, theme: S.theme, ide: S.ide }; S = Object.assign({}, DEF, keep); window.S = S; save(); V.view = 'welcome'; V.tabs = []; render(); }); break;
@@ -847,6 +851,7 @@ function sbRun() {
    The designer reads its project from localStorage ('wpf-designer-project') at start, so we hand the files over there
    and read them back after the student is done ("Take the code"). Same origin = same localStorage. */
 const STUDIO_KEY = 'wpf-designer-project';
+let STUDIO_TASK = null; // id of the code task the designer was opened from
 function openStudio(files, from) {
   files = files || { 'MainWindow.xaml': SB_XAML, 'MainWindow.xaml.cs': SB_CS };
   const proj = { v: 2, name: 'KapiPasta', win: { id: 'win', t: 'Window', p: { Title: 'MainWindow' }, ev: {}, w: 800, h: 450 },
@@ -856,15 +861,26 @@ function openStudio(files, from) {
   closeStudio();
   const d = document.createElement('div'); d.className = 'studio-ov'; d.id = 'studio';
   d.innerHTML = `<div class="studio-bar"><i class="cpy"></i><b>KapiStudio</b><span class="muted">${tr('studioD')}</span><span class="sp"></span>
-<button class="btn sm pri" data-act="studioback">⬇ ${tr('studioBack')}</button><button class="btn sm ghost" data-act="studioclose" aria-label="${tr('close')}">✕</button></div>
+${STUDIO_TASK ? `<button class="btn sm pri" data-act="studiotask">⬇ ${tr('studioTask')}</button>` : ''}<button class="btn sm ${STUDIO_TASK ? '' : 'pri'}" data-act="studioback">⬇ ${tr('studioBack')}</button><button class="btn sm ghost" data-act="studioclose" aria-label="${tr('close')}">✕</button></div>
 <iframe src="studio/index.html?v=1" title="KapiStudio"></iframe>`;
   document.body.appendChild(d); S.studioRuns = (S.studioRuns || 0) + 1; checkBadges(); save();
 }
-function closeStudio() { const d = document.getElementById('studio'); if (d) d.remove(); }
-function studioBack() {
+function studioRead() {
   let pr = null; try { const f = document.querySelector('#studio iframe'); const w = f && f.contentWindow; if (w && w.localStorage) pr = JSON.parse(w.localStorage.getItem(STUDIO_KEY)); } catch (e) { }
   if (!pr) try { pr = JSON.parse(localStorage.getItem(STUDIO_KEY)); } catch (e) { }
-  if (!pr || !pr.xamlText) { toast('⚠️ ' + tr('studioNo')); return; }
+  return pr && pr.xamlText ? pr : null;
+}
+function studioToTask() {
+  const pr = studioRead(); const t = curTask();
+  if (!pr || !t || t.id !== STUDIO_TASK) { toast('⚠️ ' + tr('studioNo')); return; }
+  S.drafts[t.id] = { 'MainWindow.xaml': pr.xamlText, 'MainWindow.xaml.cs': pr.code || t.start['MainWindow.xaml.cs'] }; save();
+  const A = V.ans[t.id] || (V.ans[t.id] = {}); A.ftab = 'MainWindow.xaml'; A.run = false; A.checkMsg = null;
+  closeStudio(); renderMain(); toast('🧩 ' + tr('studioTaskGot'));
+}
+function closeStudio() { const d = document.getElementById('studio'); if (d) d.remove(); }
+function studioBack() {
+  const pr = studioRead();
+  if (!pr) { toast('⚠️ ' + tr('studioNo')); return; }
   SB.files = { 'MainWindow.xaml': pr.xamlText, 'MainWindow.xaml.cs': pr.code || SB_CS }; SB.ftab = 'MainWindow.xaml'; SB.wpfRun = true;
   closeStudio(); go('sandbox'); toast('🏖️ ' + tr('studioGot'));
 }

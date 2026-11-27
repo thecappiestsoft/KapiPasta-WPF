@@ -573,3 +573,4 @@ details.xctx>.code{margin:0;border:0;border-top:1px solid var(--line);border-rad
 .studio-bar .btn.ghost{color:var(--bartx)}
 .studio-ov iframe{flex:1;border:0;width:100%;background:#fff}
 @media (max-width:700px){.studio-bar .muted{display:none}}
+.chip.ttimer{font-variant-numeric:tabular-nums}.chip.ttimer.paused{opacity:.55}

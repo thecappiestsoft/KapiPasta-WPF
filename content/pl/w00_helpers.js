@@ -207,3 +207,9 @@ function WK(l, q, start, sol, ui, hint, o = {}) {
   if (o.answers) pl.answers = o.answers; if (o.pl) Object.assign(pl, o.pl); if (o.en) Object.assign(en, o.en);
   return [pl, en];
 }
+
+// MORE('idLekcji', [zadania]) – dopisuje zadania NA KOŃCU istniejącej lekcji (PL + EN). Nie zmienia ID wcześniejszych zadań.
+function MORE(id, tasks) {
+  const L = CH.flatMap(c => c.lessons).find(l => l.id === id); if (!L) throw new Error('MORE(): unknown lesson ' + id);
+  for (const [p, e] of tasks) { L.tasks.push(p); TR.les[id].tasks.push(e); }
+}
