@@ -32,7 +32,7 @@ Object.assign(TR.les, {
         <TextBlock Text="{Binding Name, StringFormat=Driver: {0}}" FontSize="20"/>
         <TextBlock Text="{Binding Gold, StringFormat=Gold: {0} coins}"/>
         <TextBox Text="{Binding Name, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Margin="0,8"/>
-        <Button Content="Win a prize 💰" Click="Prize_Click"/>
+        <Button Content="Win a prize" Click="Prize_Click"/>
     </StackPanel>`), 'MainWindow.xaml.cs': CSW(`        Driver driver = new Driver { Name = "Kapi", Gold = 10 };
 
         public MainWindow()
@@ -109,7 +109,7 @@ public class CelsiusToFahrenheit : System.Windows.Data.IValueConverter
     {
         double c = (double)value;
         double f = c * 9 / 5 + 32;
-        string note = c >= 20 ? "Kapi is bathing 💦" : "Brrr, cold";
+        string note = c >= 20 ? "Kapi is bathing" : "Brrr, cold";
         return $"{c:F0} °C = {f:F1} °F – {note}";
     }
 
@@ -186,7 +186,7 @@ public class CelsiusToFahrenheit : System.Windows.Data.IValueConverter
         </Style>
     </Window.Resources>
     <StackPanel Margin="12">
-        <TextBlock Style="{StaticResource Heading}" Text="🍝 Kapi's menu"/>
+        <TextBlock Style="{StaticResource Heading}" Text="Kapi's menu"/>
         <Button Content="Spaghetti"/>
         <Button Content="Lasagne"/>
         <Button Content="Tiramisu" Background="Pink"/>
@@ -251,7 +251,7 @@ public class CelsiusToFahrenheit : System.Windows.Data.IValueConverter
             </MenuItem>
         </Menu>
         <ListBox x:Name="entries">
-            <ListBoxItem Content="Day 1: we lay the foundations 🧱"/>
+            <ListBoxItem Content="Day 1: we lay the foundations"/>
         </ListBox>
     </DockPanel>`), 'EntryWindow.xaml': `<Window x:Class="KapiPasta.EntryWindow"
         ${XH}
@@ -329,7 +329,7 @@ public class CelsiusToFahrenheit : System.Windows.Data.IValueConverter
     </DockPanel>`), why: 'Menu items (including drop-down ones) are MenuItems.' },
    { q: 'Handle a click on <code>remove</code>: ask with a Yes/No <code>MessageBox</code> “Remove the prize?”. Only after the answer <code>Yes</code> set the text of the TextBlock <code>prize</code> to <code>(empty)</code>.',
      start: { 'MainWindow.xaml': WIN('Chest', 200, 300, `    <StackPanel Margin="10">
-        <TextBlock x:Name="prize" Text="🏆 cup"/>
+        <TextBlock x:Name="prize" Text="cup"/>
         <Button x:Name="remove" Content="Remove" Click="Remove_Click"/>
     </StackPanel>`), 'MainWindow.xaml.cs': CSW(CTOR + `
 
@@ -338,7 +338,7 @@ public class CelsiusToFahrenheit : System.Windows.Data.IValueConverter
             // Your code
         }`) },
      sol: { 'MainWindow.xaml': WIN('Chest', 200, 300, `    <StackPanel Margin="10">
-        <TextBlock x:Name="prize" Text="🏆 cup"/>
+        <TextBlock x:Name="prize" Text="cup"/>
         <Button x:Name="remove" Content="Remove" Click="Remove_Click"/>
     </StackPanel>`), 'MainWindow.xaml.cs': CSW(CTOR + `
 
@@ -479,7 +479,7 @@ public class CelsiusToFahrenheit : System.Windows.Data.IValueConverter
         ${XH}
         Title="Catch the orange! (arrows)" Height="300" Width="400" KeyDown="Window_KeyDown">
     <Canvas x:Name="board" Background="Honeydew">
-        <TextBlock x:Name="fruit" Text="🍊" FontSize="30" Canvas.Left="180" Canvas.Top="0"/>
+        <Ellipse x:Name="fruit" Width="30" Height="30" Fill="Orange" Canvas.Left="180" Canvas.Top="0"/>
         <Image x:Name="kapi" Source="kapi.png" Width="70" Canvas.Left="160" Canvas.Top="200"/>
         <TextBlock x:Name="score" Text="Points: 0" Canvas.Left="8" Canvas.Top="8" FontWeight="Bold"/>
     </Canvas>
@@ -531,7 +531,7 @@ public class CelsiusToFahrenheit : System.Windows.Data.IValueConverter
    { q: 'Complete it so that the animation repeats forever.', why: 'RepeatBehavior="Forever" repeats the animation endlessly.' },
    { q: 'Complete <code>Timer_Tick</code> so that on every timer tick the cloud <code>cloud</code> moves 4 px to the right (Canvas.Left), and when it exceeds 300 – goes back to 0.',
      start: { 'MainWindow.xaml': WIN('Wind', 200, 360, `    <Canvas Background="SkyBlue">
-        <TextBlock x:Name="cloud" Text="☁️" FontSize="40" Canvas.Left="0" Canvas.Top="30"/>
+        <Ellipse x:Name="cloud" Width="70" Height="34" Fill="LightGray" Canvas.Left="0" Canvas.Top="30"/>
     </Canvas>`), 'MainWindow.xaml.cs': CSW(`        System.Windows.Threading.DispatcherTimer timer = new System.Windows.Threading.DispatcherTimer();
 
         public MainWindow()
@@ -547,7 +547,7 @@ public class CelsiusToFahrenheit : System.Windows.Data.IValueConverter
             // Your code
         }`) },
      sol: { 'MainWindow.xaml': WIN('Wind', 200, 360, `    <Canvas Background="SkyBlue">
-        <TextBlock x:Name="cloud" Text="☁️" FontSize="40" Canvas.Left="0" Canvas.Top="30"/>
+        <Ellipse x:Name="cloud" Width="70" Height="34" Fill="LightGray" Canvas.Left="0" Canvas.Top="30"/>
     </Canvas>`), 'MainWindow.xaml.cs': CSW(`        System.Windows.Threading.DispatcherTimer timer = new System.Windows.Threading.DispatcherTimer();
 
         public MainWindow()
@@ -636,7 +636,7 @@ public class CelsiusToFahrenheit : System.Windows.Data.IValueConverter
       ${XH}
       Title="Start">
     <StackPanel Margin="15" Background="LightYellow">
-        <TextBlock Text="📖 Kapi's cookbook" FontSize="20"/>
+        <TextBlock Text="Kapi's cookbook" FontSize="20"/>
         <Image Source="kapi.png" Height="80"/>
         <Button Content="Pasta recipe →" Click="Pasta_Click" Margin="0,8,0,0"/>
         <TextBlock Margin="0,8,0,0">
@@ -647,14 +647,14 @@ public class CelsiusToFahrenheit : System.Windows.Data.IValueConverter
       ${XH}
       Title="Pasta">
     <StackPanel Margin="15">
-        <TextBlock Text="🍝 Pasta à la Kapi" FontSize="20"/>
+        <TextBlock Text="Pasta à la Kapi" FontSize="20"/>
         <TextBlock Text="1. Cook the pasta&#10;2. Add orange sauce&#10;3. Enjoy!"/>
         <Button Content="← Back" Click="Back_Click" Width="80" HorizontalAlignment="Left"/>
     </StackPanel>
 </Page>`, 'Dessert.xaml': `<Page x:Class="KapiPasta.Dessert"
       ${XH}
       Title="Dessert">
-    <TextBlock Text="🍰 Watermelon tiramisu – recipe coming soon!" FontSize="16" Margin="15"/>
+    <TextBlock Text="Watermelon tiramisu – recipe coming soon!" FontSize="16" Margin="15"/>
 </Page>`, 'MainWindow.xaml.cs': CSW(CTOR, `
 
     public partial class Start : Page
@@ -704,7 +704,7 @@ public class CelsiusToFahrenheit : System.Windows.Data.IValueConverter
 </Page>`, 'Finish.xaml': `<Page x:Class="KapiPasta.Finish"
       ${XH}
       Title="Finish">
-    <TextBlock x:Name="end" Text="🏁 Finish!"/>
+    <TextBlock x:Name="end" Text="Finish!"/>
 </Page>`, 'MainWindow.xaml.cs': CSW(CTOR, `
 
     public partial class Start : Page
@@ -728,7 +728,7 @@ public class CelsiusToFahrenheit : System.Windows.Data.IValueConverter
 </Page>`, 'Finish.xaml': `<Page x:Class="KapiPasta.Finish"
       ${XH}
       Title="Finish">
-    <TextBlock x:Name="end" Text="🏁 Finish!"/>
+    <TextBlock x:Name="end" Text="Finish!"/>
 </Page>`, 'MainWindow.xaml.cs': CSW(CTOR, `
 
     public partial class Start : Page

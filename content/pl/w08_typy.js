@@ -60,9 +60,9 @@ Mood m = Mood.Sleepy;</pre>
     Nastroj n = (Nastroj)wybor.SelectedIndex;
     string ikona = n switch
     {
-        Nastroj.Wesoly => "😄",
-        Nastroj.Spiacy => "😴",
-        _ => "🍊?"
+        Nastroj.Wesoly => ":)",
+        Nastroj.Spiacy => "zzz",
+        _ => ":("
     };
     wynik.Text = $"{n} ({(int)n}) {ikona}";
 }`, c`enum Nastroj { Wesoly, Spiacy, Glodny }`), { s: 'row', items: ['Wesoly', 'Spiacy', 'Glodny'], hl: [1, 2], label: 'enum Nastroj', cap: ['Enum to ponumerowana lista nazw. Wybrano pozycję 1 w ComboBoxie, więc (Nastroj)1 = Spiacy.', 'An enum is a numbered list of names. Item 1 was picked in the ComboBox, so (Mood)1 = Sleepy.'] }, { act: "ui.select('wybor', 1)" }),

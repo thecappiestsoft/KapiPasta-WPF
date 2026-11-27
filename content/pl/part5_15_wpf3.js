@@ -111,8 +111,8 @@ X('animacje', [
         ${XH}
         Title="Dodge" Height="300" Width="320" KeyDown="Window_KeyDown">
     <Canvas Background="Honeydew">
-        <TextBlock x:Name="rock" Text="🪨" FontSize="24" Canvas.Left="100" Canvas.Top="0"/>
-        <TextBlock x:Name="kapi" Text="🐹" FontSize="30" Canvas.Left="120" Canvas.Top="220"/>
+        <Rectangle x:Name="rock" Width="24" Height="24" Fill="Gray" Canvas.Left="100" Canvas.Top="0"/>
+        <TextBlock x:Name="kapi" Text="" FontSize="30" Canvas.Left="120" Canvas.Top="220"/>
         <TextBlock x:Name="score" Text="0" Canvas.Left="5" Canvas.Top="5"/>
     </Canvas>
 </Window>`, 'MainWindow.xaml.cs': CSW(`        System.Windows.Threading.DispatcherTimer timer = new System.Windows.Threading.DispatcherTimer();
@@ -136,8 +136,8 @@ X('animacje', [
         ${XH}
         Title="Dodge" Height="300" Width="320" KeyDown="Window_KeyDown">
     <Canvas Background="Honeydew">
-        <TextBlock x:Name="rock" Text="🪨" FontSize="24" Canvas.Left="100" Canvas.Top="0"/>
-        <TextBlock x:Name="kapi" Text="🐹" FontSize="30" Canvas.Left="120" Canvas.Top="220"/>
+        <Rectangle x:Name="rock" Width="24" Height="24" Fill="Gray" Canvas.Left="100" Canvas.Top="0"/>
+        <TextBlock x:Name="kapi" Text="" FontSize="30" Canvas.Left="120" Canvas.Top="220"/>
         <TextBlock x:Name="score" Text="0" Canvas.Left="5" Canvas.Top="5"/>
     </Canvas>
 </Window>`, 'MainWindow.xaml.cs': CSW(`        System.Windows.Threading.DispatcherTimer timer = new System.Windows.Threading.DispatcherTimer();

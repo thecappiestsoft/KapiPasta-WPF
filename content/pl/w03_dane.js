@@ -50,8 +50,7 @@ CHB({
 int wiek = 3;
 double waga = 45.5;
 bool glodny = true;
-const string ZNAK = "🦫";
-napis.Text = $"{ZNAK} {imie} • {wiek} • {waga} kg";
+napis.Text = $"{imie} • {wiek} • {waga} kg";
 wynik.Text = "Głodny? " + glodny;`), { s: 'boxes', vars: [['imie', '"Kapi"', 'string'], ['wiek', '3', 'int'], ['waga', '45.5', 'double'], ['glodny', 'true', 'bool']], cap: ['Każda zmienna to pudełko z etykietą typu. Kapi wkłada do nich swoje dane, a TextBlocki pokazują je w oknie.', 'Every variable is a box with a type label. Kapi puts his data into them and the TextBlocks show it in the window.'] }),
         EX(XOUT, CSF(c`int min = int.MinValue;
 int max = int.MaxValue;

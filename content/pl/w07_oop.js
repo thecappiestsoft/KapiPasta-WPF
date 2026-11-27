@@ -21,13 +21,13 @@ const ZOO = c`abstract class Zwierze                  // klasa bazowa
 class Kapibara : Zwierze                // klasa pochodna
 {
     public Kapibara(string imie) : base(imie) { }   // wywołanie konstruktora bazowego
-    public override string Glos() => "kwik 🦫";
+    public override string Glos() => "kwik";
 }
 
 class Pies : Zwierze
 {
     public Pies(string imie) : base(imie) { }
-    public override string Glos() => "hau 🐶";
+    public override string Glos() => "hau";
     public override string Opis() => base.Opis() + " (merda ogonem)";
 }`;
 PH([['(merda ogonem)', '(wags its tail)']]);
@@ -254,12 +254,12 @@ interface IBiega { string Biegnij(); }
 
 class Kapibara : IPlywa
 {
-    public string Plyn() => "Kapibara: plum 🦫";
+    public string Plyn() => "Kapibara: plum";
 }
 
 class Kaczka : IPlywa, IBiega
 {
-    public string Plyn() => "Kaczka: chlup 🦆";
+    public string Plyn() => "Kaczka: chlup";
     public string Biegnij() => "Kaczka: tup tup";
 }`), { s: 'inherit', base: { name: 'IPlywa', members: ['string Plyn()'] }, kids: [{ name: 'Kapibara', members: ['Plyn()'], says: 'plum 🦫' }, { name: 'Kaczka : IPlywa, IBiega', members: ['Plyn()', 'Biegnij()'], says: 'chlup 🦆' }], cap: ['Interfejs IPlywa to umowa „umiem pływać”. Podpisują ją kapibara i kaczka, a kaczka dodatkowo IBiega.', 'The ISwimmer interface is a contract: "I can swim". The capybara and the duck sign it, and the duck also signs IRunner.'] }, { act: "ui.click('przycisk')", sceneEn: { base: { name: 'ISwimmer', members: ['string Swim()'] }, kids: [{ name: 'Capybara', members: ['Swim()'], says: 'splash 🦫' }, { name: 'Duck : ISwimmer, IRunner', members: ['Swim()', 'Run()'], says: 'splosh 🦆' }] } }),
       ],
@@ -286,8 +286,8 @@ wynik.Text = o.Opis();`, '', c`interface IOpis
 
 class Kapibara ___ IOpis
 {
-    public string Opis() => "Kapi 🦫";
-}`), [[':']], ['Interfejsy (i klasę bazową) podajemy po dwukropku.', 'Interfaces (and the base class) go after a colon.'], { expect: 'Kapi 🦫' }),
+    public string Opis() => "Kapi";
+}`), [[':']], ['Interfejsy (i klasę bazową) podajemy po dwukropku.', 'Interfaces (and the base class) go after a colon.'], { expect: 'Kapi' }),
       ],
     },
     {

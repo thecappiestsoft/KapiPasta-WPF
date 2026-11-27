@@ -41,7 +41,7 @@ CH.push({
         Title="Pierwsze okno Kapi" Height="250" Width="400">
     <StackPanel Margin="15">
         <Image Source="kapi.png" Height="100"/>
-        <TextBlock Text="Cześć! Jestem okienkiem WPF 🪟"
+        <TextBlock Text="Cześć! Jestem okienkiem WPF"
                    FontSize="20" HorizontalAlignment="Center"/>
         <TextBlock Text="Ten tekst opisałem w XAML" Foreground="Gray"
                    HorizontalAlignment="Center"/>
@@ -110,7 +110,7 @@ CH.push({
     <StackPanel Margin="12">
         <Label Content="Imię gościa:"/>
         <TextBox x:Name="poleImie" Text="Ola" ToolTip="Wpisz imię"/>
-        <CheckBox x:Name="ser" Content="Dodatkowy ser 🧀" IsChecked="True" Margin="0,8,0,0"/>
+        <CheckBox x:Name="ser" Content="Dodatkowy ser" IsChecked="True" Margin="0,8,0,0"/>
         <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
             <RadioButton Content="Mała" GroupName="rozmiar" Margin="0,0,10,0"/>
             <RadioButton Content="Duża" GroupName="rozmiar" IsChecked="True"/>
@@ -202,15 +202,15 @@ CH.push({
         ` + XH + c`
         Title="Port Kapi" Height="260" Width="420">
     <DockPanel>
-        <TextBlock DockPanel.Dock="Top" Text="⚓ Port Kapi" FontSize="18" Background="Navy"
+        <TextBlock DockPanel.Dock="Top" Text="Port Kapi" FontSize="18" Background="Navy"
                    Foreground="White" Padding="6"/>
         <StackPanel DockPanel.Dock="Left" Background="LightGray" Width="90">
             <Button Content="Mapa" Margin="4"/>
             <Button Content="Nagrody" Margin="4"/>
         </StackPanel>
         <Canvas Background="LightSkyBlue">
-            <TextBlock Canvas.Left="20" Canvas.Top="20" Text="⛵" FontSize="40"/>
-            <TextBlock Canvas.Left="170" Canvas.Top="90" Text="🏝️" FontSize="50"/>
+            <TextBlock Canvas.Left="20" Canvas.Top="20" Text="" FontSize="40"/>
+            <TextBlock Canvas.Left="170" Canvas.Top="90" Text="" FontSize="50"/>
             <Image Canvas.Left="200" Canvas.Top="20" Source="kapi.png" Width="80"/>
         </Canvas>
     </DockPanel>
@@ -283,7 +283,7 @@ CH.push({
     <StackPanel Margin="15">
         <TextBlock x:Name="napis" Text="Kapi ma 0 pomarańczy" FontSize="18"/>
         <TextBox x:Name="pole" Text="Kapi" Margin="0,8" TextChanged="Pole_TextChanged"/>
-        <Button Content="Daj pomarańczę 🍊" Click="Daj_Click" Padding="6"/>
+        <Button Content="Daj pomarańczę" Click="Daj_Click" Padding="6"/>
         <TextBlock x:Name="echo" Foreground="Gray" Margin="0,8,0,0"/>
     </StackPanel>
 </Window>`, 'MainWindow.xaml.cs': CSW(`        int pomarancze = 0;
@@ -395,7 +395,7 @@ CH.push({
         ` + XH + c`
         Title="Rejs" Height="200" Width="400" KeyDown="Window_KeyDown">
     <Canvas Background="LightBlue">
-        <TextBlock x:Name="bolid" Text="🏎️" FontSize="40" Canvas.Left="100" Canvas.Top="60"/>
+        <Rectangle x:Name="bolid" Width="50" Height="24" Fill="Red" RadiusX="6" RadiusY="6" Canvas.Left="100" Canvas.Top="60"/>
         <TextBlock x:Name="pozycja" Text="100"/>
     </Canvas>
 </Window>`, 'MainWindow.xaml.cs': CSW(CTOR + `
@@ -408,7 +408,7 @@ CH.push({
         ` + XH + c`
         Title="Rejs" Height="200" Width="400" KeyDown="Window_KeyDown">
     <Canvas Background="LightBlue">
-        <TextBlock x:Name="bolid" Text="🏎️" FontSize="40" Canvas.Left="100" Canvas.Top="60"/>
+        <Rectangle x:Name="bolid" Width="50" Height="24" Fill="Red" RadiusX="6" RadiusY="6" Canvas.Left="100" Canvas.Top="60"/>
         <TextBlock x:Name="pozycja" Text="100"/>
     </Canvas>
 </Window>`, 'MainWindow.xaml.cs': CSW(CTOR + `
@@ -463,7 +463,7 @@ CH.push({
         <TextBlock Text="{Binding Imie, StringFormat=Kierowca: {0}}" FontSize="20"/>
         <TextBlock Text="{Binding Zloto, StringFormat=Złoto: {0} monet}"/>
         <TextBox Text="{Binding Imie, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Margin="0,8"/>
-        <Button Content="Wygraj nagrodę 💰" Click="Nagroda_Click"/>
+        <Button Content="Wygraj nagrodę" Click="Nagroda_Click"/>
     </StackPanel>
 </Window>`, 'MainWindow.xaml.cs': CSW(`        Kierowca kierowca = new Kierowca { Imie = "Kapi", Zloto = 10 };
 
@@ -558,7 +558,7 @@ public class CelsjuszNaFahrenheit : System.Windows.Data.IValueConverter
     {
         double c = (double)value;
         double f = c * 9 / 5 + 32;
-        string opis = c >= 20 ? "Kapi się kąpie 💦" : "Brrr, zimno";
+        string opis = c >= 20 ? "Kapi się kąpie" : "Brrr, zimno";
         return $"{c:F0} °C = {f:F1} °F – {opis}";
     }
 
@@ -647,7 +647,7 @@ public class CelsjuszNaFahrenheit : System.Windows.Data.IValueConverter
         </Style>
     </Window.Resources>
     <StackPanel Margin="12">
-        <TextBlock Style="{StaticResource Naglowek}" Text="🍝 Karta dań Kapi"/>
+        <TextBlock Style="{StaticResource Naglowek}" Text="Karta dań Kapi"/>
         <Button Content="Spaghetti"/>
         <Button Content="Lasagne"/>
         <Button Content="Tiramisu" Background="Pink"/>
@@ -733,7 +733,7 @@ public class CelsjuszNaFahrenheit : System.Windows.Data.IValueConverter
             </MenuItem>
         </Menu>
         <ListBox x:Name="wpisy">
-            <ListBoxItem Content="Dzień 1: kładziemy fundamenty 🧱"/>
+            <ListBoxItem Content="Dzień 1: kładziemy fundamenty"/>
         </ListBox>
     </DockPanel>
 </Window>`, 'OknoWpisu.xaml': c`<Window x:Class="KapiPasta.OknoWpisu"
@@ -820,7 +820,7 @@ public class CelsjuszNaFahrenheit : System.Windows.Data.IValueConverter
         ` + XH + c`
         Title="Skrzynia" Height="200" Width="300">
     <StackPanel Margin="10">
-        <TextBlock x:Name="nagroda" Text="🏆 puchar"/>
+        <TextBlock x:Name="nagroda" Text="puchar"/>
         <Button x:Name="usun" Content="Usuń" Click="Usun_Click"/>
     </StackPanel>
 </Window>`, 'MainWindow.xaml.cs': CSW(CTOR + `
@@ -833,7 +833,7 @@ public class CelsjuszNaFahrenheit : System.Windows.Data.IValueConverter
         ` + XH + c`
         Title="Skrzynia" Height="200" Width="300">
     <StackPanel Margin="10">
-        <TextBlock x:Name="nagroda" Text="🏆 puchar"/>
+        <TextBlock x:Name="nagroda" Text="puchar"/>
         <Button x:Name="usun" Content="Usuń" Click="Usun_Click"/>
     </StackPanel>
 </Window>`, 'MainWindow.xaml.cs': CSW(CTOR + `
@@ -1015,7 +1015,7 @@ CH.push({
         ` + XH + c`
         Title="Złap pomarańczę! (strzałki)" Height="300" Width="400" KeyDown="Window_KeyDown">
     <Canvas x:Name="plansza" Background="Honeydew">
-        <TextBlock x:Name="owoc" Text="🍊" FontSize="30" Canvas.Left="180" Canvas.Top="0"/>
+        <Ellipse x:Name="owoc" Width="30" Height="30" Fill="Orange" Canvas.Left="180" Canvas.Top="0"/>
         <Image x:Name="kapi" Source="kapi.png" Width="70" Canvas.Left="160" Canvas.Top="200"/>
         <TextBlock x:Name="wynik" Text="Punkty: 0" Canvas.Left="8" Canvas.Top="8" FontWeight="Bold"/>
     </Canvas>
@@ -1086,7 +1086,7 @@ CH.push({
         ` + XH + c`
         Title="Wiatr" Height="200" Width="360">
     <Canvas Background="SkyBlue">
-        <TextBlock x:Name="chmura" Text="☁️" FontSize="40" Canvas.Left="0" Canvas.Top="30"/>
+        <Ellipse x:Name="chmura" Width="70" Height="34" Fill="LightGray" Canvas.Left="0" Canvas.Top="30"/>
     </Canvas>
 </Window>`, 'MainWindow.xaml.cs': CSW(`        System.Windows.Threading.DispatcherTimer zegar = new System.Windows.Threading.DispatcherTimer();
 
@@ -1106,7 +1106,7 @@ CH.push({
         ` + XH + c`
         Title="Wiatr" Height="200" Width="360">
     <Canvas Background="SkyBlue">
-        <TextBlock x:Name="chmura" Text="☁️" FontSize="40" Canvas.Left="0" Canvas.Top="30"/>
+        <Ellipse x:Name="chmura" Width="70" Height="34" Fill="LightGray" Canvas.Left="0" Canvas.Top="30"/>
     </Canvas>
 </Window>`, 'MainWindow.xaml.cs': CSW(`        System.Windows.Threading.DispatcherTimer zegar = new System.Windows.Threading.DispatcherTimer();
 
@@ -1205,7 +1205,7 @@ CH.push({
       ` + XH + c`
       Title="Start">
     <StackPanel Margin="15" Background="LightYellow">
-        <TextBlock Text="📖 Książka kucharska Kapi" FontSize="20"/>
+        <TextBlock Text="Książka kucharska Kapi" FontSize="20"/>
         <Image Source="kapi.png" Height="80"/>
         <Button Content="Przepis na pastę →" Click="Pasta_Click" Margin="0,8,0,0"/>
         <TextBlock Margin="0,8,0,0">
@@ -1216,14 +1216,14 @@ CH.push({
       ` + XH + c`
       Title="Pasta">
     <StackPanel Margin="15">
-        <TextBlock Text="🍝 Pasta à la Kapi" FontSize="20"/>
+        <TextBlock Text="Pasta à la Kapi" FontSize="20"/>
         <TextBlock Text="1. Ugotuj makaron&#10;2. Dodaj sos z pomarańczy&#10;3. Smacznego!"/>
         <Button Content="← Wróć" Click="Wroc_Click" Width="80" HorizontalAlignment="Left"/>
     </StackPanel>
 </Page>`, 'Deser.xaml': c`<Page x:Class="KapiPasta.Deser"
       ` + XH + c`
       Title="Deser">
-    <TextBlock Text="🍰 Tiramisu z arbuzem – przepis wkrótce!" FontSize="16" Margin="15"/>
+    <TextBlock Text="Tiramisu z arbuzem – przepis wkrótce!" FontSize="16" Margin="15"/>
 </Page>`, 'MainWindow.xaml.cs': CSW(CTOR, `
 
     public partial class Start : Page
@@ -1278,7 +1278,7 @@ CH.push({
 </Page>`, 'Meta.xaml': c`<Page x:Class="KapiPasta.Meta"
       ` + XH + c`
       Title="Meta">
-    <TextBlock x:Name="koniec" Text="🏁 Meta!"/>
+    <TextBlock x:Name="koniec" Text="Meta!"/>
 </Page>`, 'MainWindow.xaml.cs': CSW(CTOR, `
 
     public partial class Start : Page
@@ -1306,7 +1306,7 @@ CH.push({
 </Page>`, 'Meta.xaml': c`<Page x:Class="KapiPasta.Meta"
       ` + XH + c`
       Title="Meta">
-    <TextBlock x:Name="koniec" Text="🏁 Meta!"/>
+    <TextBlock x:Name="koniec" Text="Meta!"/>
 </Page>`, 'MainWindow.xaml.cs': CSW(CTOR, `
 
     public partial class Start : Page

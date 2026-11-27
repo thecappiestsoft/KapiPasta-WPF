@@ -1,7 +1,7 @@
 // Więcej zadań na poziomach Odkrywca (1) i Praktyk (2) w działach 1 i 3–9 – tak, aby każdy dział miał ok. 15 + 15 zadań
 // (jak działy WPF i KapiPasta - C#). Dopisywane funkcją MORE() na końcu lekcji – ID wcześniejszych zadań się nie zmieniają.
 
-Object.assign(DICT, { Podwoj: 'Twice', Plus1: 'Plus1', Zmien: 'Change', Rok: 'Year', Przelicznik: 'Converter', NaKg: 'ToKg', Parzysta: 'IsEven', Odliczaj: 'CountDown', deszcz: 'rain', bilet: 'ticket', Jedz: 'Eat', Plyn: 'Swim' });
+Object.assign(DICT, { parasol: 'umbrella', okulary: 'sunglasses', parasolokulary: 'umbrellasunglasses', Podwoj: 'Twice', Plus1: 'Plus1', Zmien: 'Change', Rok: 'Year', Przelicznik: 'Converter', NaKg: 'ToKg', Parzysta: 'IsEven', Odliczaj: 'CountDown', deszcz: 'rain', bilet: 'ticket', Jedz: 'Eat', Plyn: 'Swim' });
 PH([['"wchodzi"', '"enters"'], ['"praca"', '"work"'], ['"ups"', '"oops"'], ['"So"', '"Sa"'], ['"Pn"', '"Mo"'], ['"Nd"', '"Su"']]);
 
 /* ===== Dział 1: Start ===== */
@@ -74,7 +74,7 @@ wynik.Text = a + a.Length;`), ['Kapi4', 'Kapi2', 'KaKapi4', 'Kapi 4'], ['+= dokl
 /* ===== Dział 4: Sterowanie ===== */
 MORE('warunki', [
   WO(1, ['Co pokaże <code>wynik</code>?', 'What does <code>result</code> show?'], MW(c`bool deszcz = true;
-wynik.Text = deszcz ? "☂️" : "😎";`), ['☂️', '😎', 'True', '☂️😎'], ['Warunek jest prawdziwy, więc operator ?: wybiera pierwszą wartość.', 'The condition is true, so the ?: operator picks the first value.']),
+wynik.Text = deszcz ? "parasol" : "okulary";`), [['parasol', 'umbrella'], ['okulary', 'sunglasses'], 'True', ['parasolokulary', 'umbrellasunglasses']], ['Warunek jest prawdziwy, więc operator ?: wybiera pierwszą wartość.', 'The condition is true, so the ?: operator picks the first value.']),
   WO(1, ['Co pokaże <code>wynik</code>?', 'What does <code>result</code> show?'], MW(c`int x = 10;
 if (x > 5) wynik.Text = "A";
 if (x > 8) wynik.Text = "B";`), ['B', 'A', 'AB', 'BA'], ['To dwa osobne if (bez else) – oba się wykonują, a drugie przypisanie nadpisuje pierwsze.', 'These are two separate ifs (no else) – both run and the second assignment overwrites the first.']),
@@ -338,8 +338,8 @@ class Pies : Zwierze
 wynik.Text = $"[{k}]";`, '', c`class Kapibara
 {
     public string Imie;
-    public override string ToString() => "🦫 " + Imie;
-}`), ['[🦫 Kapi]', '[Kapibara]', '[Kapi]', '[]'], ['Interpolacja (i ListBox) wywołuje ToString() – tu nadpisane.', 'Interpolation (and a ListBox) calls ToString() – overridden here.']),
+    public override string ToString() => ">> " + Imie;
+}`), ['[>> Kapi]', '[Kapibara]', '[Kapi]', '[]'], ['Interpolacja (i ListBox) wywołuje ToString() – tu nadpisane.', 'Interpolation (and a ListBox) calls ToString() – overridden here.']),
   WF(2, ['Uzupełnij słowo, które pozwala nadpisać metodę w klasach pochodnych.', 'Fill in the word that lets derived classes override the method.'], MW(c`Zwierze z = new Kapibara();
 wynik.Text = z.Glos();`, '', c`class Zwierze
 {
@@ -358,8 +358,8 @@ wynik.Text = p.Plyn();`, '', c`interface IPlywa { string Plyn(); }
 
 class Kapibara : IPlywa
 {
-    public string Plyn() => "plum 🦫";
-}`), ['plum 🦫', 'IPlywa', 'Kapibara', 'CS0144'], ['Zmienna typu interfejsu wskazuje na obiekt Kapibara i wywołuje jego metodę.', 'An interface-type variable points to the Capybara object and calls its method.']),
+    public string Plyn() => "plum";
+}`), ['plum', 'IPlywa', 'Kapibara', 'CS0144'], ['Zmienna typu interfejsu wskazuje na obiekt Kapibara i wywołuje jego metodę.', 'An interface-type variable points to the Capybara object and calls its method.']),
   WO(2, ['Co pokaże <code>wynik</code>?', 'What does <code>result</code> show?'], MW(c`var t = new List<IPlywa> { new Kapibara(), new Kaczka(), new Kaczka() };
 int kaczek = 0;
 foreach (IPlywa p in t)
@@ -386,7 +386,7 @@ class Kolo : Figura
 /* ===== Dział 8: Typy i kolekcje ===== */
 MORE('enumstr', [
   WO(1, ['Co pokaże <code>wynik</code>?', 'What does <code>result</code> show?'], MW(c`Nastroj n = Nastroj.Glodny;
-wynik.Text = n == Nastroj.Glodny ? "🍊" : "😴";`, '', c`enum Nastroj { Wesoly, Spiacy, Glodny }`), ['🍊', '😴', 'Glodny', '2'], ['Wartości enuma porównujemy ==, jak liczby.', 'Enum values are compared with ==, like numbers.']),
+wynik.Text = n == Nastroj.Glodny ? "je" : "spi";`, '', c`enum Nastroj { Wesoly, Spiacy, Glodny }`), ['je', 'spi', 'Glodny', '2'], ['Wartości enuma porównujemy ==, jak liczby.', 'Enum values are compared with ==, like numbers.']),
   WO(1, ['Co pokaże <code>wynik</code>?', 'What does <code>result</code> show?'], MW(c`string s = "Kapi2026";
 wynik.Text = s.Contains("20") + " " + s.StartsWith("K");`), ['True True', 'True False', 'False True', '20 K'], ['Contains szuka fragmentu w środku, StartsWith – na początku.', 'Contains looks for a fragment anywhere, StartsWith – at the start.']),
   WF(1, ['Uzupełnij metodę, która zamienia litery na wielkie.', 'Fill in the method that turns letters into capitals.'], MW(c`wynik.Text = "kapi".___();`), [['ToUpper']], ['ToUpper – wielkie, ToLower – małe litery.', 'ToUpper – capitals, ToLower – lower case.'], { expect: 'KAPI' }),
@@ -451,7 +451,7 @@ MORE('pliki', [
 File.AppendAllText("a.txt", "pi");
 wynik.Text = File.ReadAllText("a.txt");`), ['Kapi', 'pi', 'Ka', 'Ka\npi'], ['AppendAllText dopisuje na końcu bez nowej linii.', 'AppendAllText appends at the end without a new line.']),
   WO(1, ['Co pokaże <code>wynik</code>?', 'What does <code>result</code> show?'], MW(c`bool przed = File.Exists("k.txt");
-File.WriteAllText("k.txt", "🦫");
+File.WriteAllText("k.txt", "Kapi");
 wynik.Text = przed + " " + File.Exists("k.txt");`), ['False True', 'True True', 'False False', 'True False'], ['Przed zapisem pliku nie ma, WriteAllText go tworzy.', 'Before saving there is no file, WriteAllText creates it.']),
   WF(1, ['Uzupełnij metodę, która zapisuje cały tekst do pliku (nadpisując go).', 'Fill in the method that writes all the text to a file (overwriting it).'], MW(c`File.___("a.txt", "Kapi");
 wynik.Text = File.ReadAllText("a.txt");`), [['WriteAllText']], ['WriteAllText zapisuje, ReadAllText czyta.', 'WriteAllText writes, ReadAllText reads.'], { expect: 'Kapi' }),
@@ -526,7 +526,7 @@ catch (___)
 }`), [['DivideByZeroException', 'Exception', 'ArithmeticException']], ['Najdokładniej: DivideByZeroException (Exception też by złapał).', 'Most precisely: DivideByZeroException (Exception would catch it too).'], { expect: '∞' }),
   WO(2, ['Co pokaże <code>wynik</code>?', 'What does <code>result</code> show?'], MW(c`try
 {
-    throw new BladKapi("🍊?");
+    throw new BladKapi("pusto");
 }
 catch (BladKapi e)
 {
@@ -534,6 +534,6 @@ catch (BladKapi e)
 }`, '', c`class BladKapi : Exception
 {
     public BladKapi(string m) : base(m) { }
-}`), ['Kapi: 🍊?', 'BladKapi', 'Kapi: ', 'Exception'], ['Własny wyjątek dziedziczy po Exception, a : base(m) przekazuje komunikat do Message.', 'A custom exception inherits from Exception, and : base(m) passes the message on to Message.'], { en: { opts: ['Kapi: 🍊?', 'KapiError', 'Kapi: ', 'Exception'] } }),
+}`), ['Kapi: pusto', 'BladKapi', 'Kapi: ', 'Exception'], ['Własny wyjątek dziedziczy po Exception, a : base(m) przekazuje komunikat do Message.', 'A custom exception inherits from Exception, and : base(m) passes the message on to Message.'], { en: { opts: ['Kapi: empty', 'KapiError', 'Kapi: ', 'Exception'] } }),
   Q(2, ['Co zawiera <code>e.Message</code> w bloku <code>catch (Exception e)</code>?', 'What does <code>e.Message</code> contain in <code>catch (Exception e)</code>?'], [['Opis błędu (tekst)', 'A description of the error (text)'], ['Numer linii', 'The line number'], ['Nazwę pliku', 'The file name'], ['Kod CS błędu kompilacji', 'The CS code of a compile error']], ['Typ wyjątku daje e.GetType().Name, a miejsce – e.StackTrace.', 'The exception type comes from e.GetType().Name, and the place – e.StackTrace.']),
 ]);

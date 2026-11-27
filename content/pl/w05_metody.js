@@ -1,6 +1,6 @@
 // Dział 5: Metody – funkcje i metody, parametry, przeciążanie, rekurencja (w oknach WPF)
 
-PH([['🍊 Daj pomarańczę', '🍊 Give an orange'], ['Kapi ma {licznik} 🍊', 'Kapi has {licznik} 🍊'], ['// pole klasy – pamięta wartość między kliknięciami', '// a class field – keeps its value between clicks'], ['Kalkulator pól', 'Area calculator'], ['Pole koła', 'Circle area'], ['Pole kwadratu', 'Square area'], ['Pole prostokąta', 'Rectangle area'], ['Kapi wita', 'Kapi greets'],
+PH([['Daj pomarańczę', 'Give an orange'], ['Kapi ma {licznik}', 'Kapi has {licznik}'], ['// pole klasy – pamięta wartość między kliknięciami', '// a class field – keeps its value between clicks'], ['Kalkulator pól', 'Area calculator'], ['Pole koła', 'Circle area'], ['Pole kwadratu', 'Square area'], ['Pole prostokąta', 'Rectangle area'], ['Kapi wita', 'Kapi greets'],
   ['Cześć', 'Hi'], ['Rekurencja Kapi', "Kapi's recursion"], ['Silnia', 'Factorial'], ['Odliczanie', 'Countdown'], ['Start!', 'Go!']]);
 
 const XMET = WIN(c`    <StackPanel Margin="12">
@@ -64,7 +64,7 @@ private void Przycisk2_Click(object sender, RoutedEventArgs e)
     wynik.Text = $"{a}³ = {Szescian(a)}";
 }`), { s: 'machine', name: 'Kwadrat(int x)', inp: ['4'], out: '16', cap: ['Metoda to maszyna Kapi: wrzucasz argument 4, maszyna liczy x * x i oddaje (return) 16.', 'A method is Kapi\'s machine: you put in the argument 4, it computes x * x and gives back (return) 16.'] }, { act: "ui.click('przycisk')" }),
         EX(WIN(c`    <StackPanel Margin="12">
-        <Button x:Name="przycisk" Content="🍊 Daj pomarańczę" Click="Przycisk_Click"/>
+        <Button x:Name="przycisk" Content="Daj pomarańczę" Click="Przycisk_Click"/>
         <TextBlock x:Name="wynik" FontSize="20" Margin="0,8,0,0"/>
     </StackPanel>`, 'Kapi', 200, 320), CSF('', c`private void Przycisk_Click(object sender, RoutedEventArgs e)
 {
@@ -74,7 +74,7 @@ private void Przycisk2_Click(object sender, RoutedEventArgs e)
 
 void Pokaz()
 {
-    wynik.Text = $"Kapi ma {licznik} 🍊";
+    wynik.Text = $"Kapi ma {licznik}";
 }`, '', c`int licznik = 0;`), { s: 'scope', glob: [['licznik', '3']], fn: 'Przycisk_Click', loc: [['sender', 'Button']], cap: ['Pole licznik żyje tak długo jak okno, więc pamięta kliknięcia. Zmienne lokalne metody znikają po jej zakończeniu.', 'The counter field lives as long as the window, so it remembers clicks. A method\'s local variables vanish when it ends.'] }, { act: "ui.click('przycisk'); ui.click('przycisk'); ui.click('przycisk')", lvl: 2 }),
       ],
       tasks: [

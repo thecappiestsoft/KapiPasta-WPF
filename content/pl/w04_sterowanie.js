@@ -30,9 +30,9 @@ const XLIST = WIN(c`    <StackPanel Margin="12">
         <TextBlock x:Name="wynik" FontSize="18"/>
     </StackPanel>`, 'Pętle Kapi', 300, 320);
 
-PH([['Kapi-bilet', 'Kapi ticket'], ['Mam zgodę rodzica', 'I have parental consent'], ['Wchodzisz sam 🎢', 'You go in alone 🎢'], ['Wchodzisz ze zgodą ✅', 'You go in with consent ✅'], ['Najpierw zgoda rodzica ✋', 'Parental consent first ✋'],
+PH([['Kapi-bilet', 'Kapi ticket'], ['Mam zgodę rodzica', 'I have parental consent'], ['Wchodzisz sam', 'You go in alone'], ['Wchodzisz ze zgodą', 'You go in with consent'], ['Najpierw zgoda rodzica', 'Parental consent first'],
   ['Poniedziałek', 'Monday'], ['Wtorek', 'Tuesday'], ['Środa', 'Wednesday'], ['Czwartek', 'Thursday'], ['Piątek', 'Friday'], ['Sobota', 'Saturday'], ['Niedziela', 'Sunday'], ['Plan Kapi', "Kapi's plan"],
-  ['Kapi pływa 🏊', 'Kapi swims 🏊'], ['Kapi gotuje 🍝', 'Kapi cooks 🍝'], ['Weekend – drzemka 😴', 'Weekend – nap time 😴'], ['Kapi je pomarańcze 🍊', 'Kapi eats oranges 🍊'],
+  ['Kapi pływa', 'Kapi swims'], ['Kapi gotuje', 'Kapi cooks'], ['Weekend – drzemka', 'Weekend – nap time'], ['Kapi je pomarańcze', 'Kapi eats oranges'],
   ['Pętle Kapi', "Kapi's loops"], ['krok {i}: suma = {suma}', 'step {i}: sum = {suma}'], ['Suma 1..{ile} = {suma}', 'Sum 1..{ile} = {suma}'], ['Tabliczka {n} × {n}', 'Times table {n} × {n}'],
   ['celujący', 'excellent'], ['bardzo dobry', 'very good'], ['pięć', 'five'], ['Złe dane', 'Bad data']]);
 CHB({
@@ -69,11 +69,11 @@ else
 {
     int wiek = int.Parse(pole.Text);
     if (wiek >= 18)
-        wynik.Text = "Wchodzisz sam 🎢";
+        wynik.Text = "Wchodzisz sam";
     else if (zgoda.IsChecked == true)
-        wynik.Text = "Wchodzisz ze zgodą ✅";
+        wynik.Text = "Wchodzisz ze zgodą";
     else
-        wynik.Text = "Najpierw zgoda rodzica ✋";
+        wynik.Text = "Najpierw zgoda rodzica";
 }`), { s: 'fork', cond: 'wiek >= 18', val: 'False', yes: 'Wchodzisz sam', no: 'sprawdź zgodę', cap: ['Kapi sprawdza bilet: 15 lat to za mało na wejście bez zgody, więc idzie gałęzią else if / else. Zaznacz zgodę i kliknij jeszcze raz!', 'Kapi checks the ticket: 15 is too young without consent, so he takes the else if / else branch. Tick the consent and click again!'] },
           { act: "ui.click('przycisk')", sceneEn: { cond: 'age >= 18', yes: 'You go in alone', no: 'check consent' } }),
       ],
@@ -163,11 +163,11 @@ else
 {
     switch (wybor.SelectedIndex)
     {
-        case 0: wynik.Text = "Kapi pływa 🏊"; break;
-        case 2: wynik.Text = "Kapi gotuje 🍝"; break;
+        case 0: wynik.Text = "Kapi pływa"; break;
+        case 2: wynik.Text = "Kapi gotuje"; break;
         case 5:
-        case 6: wynik.Text = "Weekend – drzemka 😴"; break;
-        default: wynik.Text = "Kapi je pomarańcze 🍊"; break;
+        case 6: wynik.Text = "Weekend – drzemka"; break;
+        default: wynik.Text = "Kapi je pomarańcze"; break;
     }
 }`), { s: 'ladder', steps: [['case 0', false], ['case 2', false], ['case 5', true], ['case 6', null], ['default', null]], cap: ['Kapi idzie po drabinie etykiet case: wybrano Sobotę (indeks 5), więc pasuje case 5 i wykonuje się kod wspólny dla 5 i 6.', 'Kapi walks down the case labels: Saturday was picked (index 5), so case 5 matches and the code shared by 5 and 6 runs.'] }, { act: "ui.select('wybor', 5)" }),
       ],

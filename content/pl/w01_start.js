@@ -2,7 +2,7 @@
 
 const XHELLO = WIN(c`    <StackPanel Margin="15">
         <Image Source="kapi.png" Height="90"/>
-        <TextBlock Text="Witaj, świecie! 🦫" FontSize="24" HorizontalAlignment="Center"/>
+        <TextBlock Text="Witaj, świecie!" FontSize="24" HorizontalAlignment="Center"/>
         <TextBlock Text="Moja pierwsza aplikacja WPF" Foreground="Gray" HorizontalAlignment="Center"/>
     </StackPanel>`, 'Pierwsze okno', 240, 380);
 const XBTN = WIN(c`    <StackPanel Margin="15">
@@ -45,7 +45,7 @@ CHB({
           { sceneEn: { steps: ['📄 MainWindow.xaml', '🛠️ Compiler', '📦 KapiPasta.exe', '🪟 Window', '▶ Runs!'] } }),
         EX(XBTN, CSF('', c`private void Przycisk_Click(object sender, RoutedEventArgs e)
 {
-    wynik.Text = "Witaj, świecie! 🦫";
+    wynik.Text = "Witaj, świecie!";
 }`), { s: 'say', cap: ['Po kliknięciu przycisku wykonuje się metoda Przycisk_Click i zmienia tekst w TextBlocku „wynik”.', 'After the click the method Button_Click runs and changes the text of the TextBlock "result".'] },
           { act: "ui.click('przycisk')" }),
       ],
@@ -58,8 +58,8 @@ CHB({
         Q(2, ['Który plik projektu WPF wskazuje okno startowe (<code>StartupUri</code>)?', 'Which file of a WPF project sets the start window (<code>StartupUri</code>)?'], ['App.xaml', 'MainWindow.xaml', 'Program.cs', 'KapiPasta.csproj'], ['W App.xaml jest StartupUri="MainWindow.xaml" – to okno otwiera się po starcie.', 'App.xaml contains StartupUri="MainWindow.xaml" – this window opens on start.']),
         WO(2, ['Przycisk <code>przycisk</code> kliknięto <b>dwa razy</b>. Co pokaże <code>wynik</code>?', 'The button <code>button</code> was clicked <b>twice</b>. What does <code>result</code> show?'], MW('', c`private void Przycisk_Click(object sender, RoutedEventArgs e)
 {
-    wynik.Text += "🦫";
-}`), ['Kapi🦫🦫', 'Kapi🦫', '🦫🦫', 'Kapi'], ['Na starcie wynik ma tekst „Kapi” (z XAML). Każde kliknięcie dopisuje jedną kapibarę (+=).', 'At start the result has the text "Kapi" (from XAML). Each click appends one capybara (+=).'], { xaml: XBTN, act: "ui.click('przycisk'); ui.click('przycisk');" }),
+    wynik.Text += "+";
+}`), ['Kapi++', 'Kapi+', '++', 'Kapi'], ['Na starcie wynik ma tekst „Kapi” (z XAML). Każde kliknięcie dopisuje jeden plus (+=).', 'At start the result has the text "Kapi" (from XAML). Each click appends one plus sign (+=).'], { xaml: XBTN, act: "ui.click('przycisk'); ui.click('przycisk');" }),
         WK(2, ['Po kliknięciu przycisku <code>przycisk</code> TextBlock <code>wynik</code> ma pokazać <code>Hej!</code>. Dodaj w XAML zdarzenie <code>Click</code> i napisz metodę obsługi w code-behind.', 'After clicking the button <code>button</code> the TextBlock <code>result</code> should show <code>Hey!</code>. Add the <code>Click</code> event in XAML and write the handler in the code-behind.'],
           [WIN(c`    <StackPanel Margin="15">
         <TextBlock x:Name="wynik" FontSize="22"/>
@@ -120,7 +120,7 @@ namespace KapiPasta             // przestrzeń nazw projektu
             /* blok komentarza:
                kompilator go pomija */
             wynik.Text = "Kapi";     // instrukcja kończy się ;
-            wynik.Text += " 🦫";
+            wynik.Text += "!";
         }
     }
 }`, c`using System.Windows;           // the library with the Window class
@@ -136,7 +136,7 @@ namespace KapiPasta             // the project's namespace
             /* a block comment:
                the compiler skips it */
             result.Text = "Kapi";     // a statement ends with ;
-            result.Text += " 🦫";
+            result.Text += "!";
         }
     }
 }`], { s: 'cards', items: [['using System.Windows;', 'biblioteka'], ['namespace KapiPasta', 'przestrzeń nazw'], ['partial class MainWindow', 'klasa okna (XAML + C#)'], ['InitializeComponent();', 'buduje okno z XAML'], ['// komentarz', 'pomijany']], cap: ['Kapi rozkłada plik okna na części: using, namespace, klasa, konstruktor, instrukcje i komentarze.', 'Kapi takes the window file apart: using, namespace, class, constructor, statements and comments.'] },

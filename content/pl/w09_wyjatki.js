@@ -1,7 +1,7 @@
 // Dział 9: Pliki i wyjątki – File, StreamWriter/StreamReader, try/catch/finally, throw, własne wyjątki, lista błędów
 
 Object.assign(DICT, { notatnik: 'notepad', tresc: 'content', Bezpieczne: 'Safe', BladKapi: 'KapiError', ZaMaloPomaranczy: 'NotEnoughOrangesException', Zjedz: 'Eat', zapas: 'stock', Zapas: 'Stock', dzielna: 'dividend', dzielnik: 'divisor' });
-PH([['Za duża liczba!', 'Number too big!'], ['Błąd: ', 'Error: '], ['ujemny', 'negative'], ['Notatnik Kapi', "Kapi's notepad"], ['Zapisano ✔', 'Saved ✔'], ['Plik pusty', 'Empty file'], ['Dzielenie Kapi', "Kapi's division"], ['Podziel', 'Divide'], ['To nie liczba!', 'Not a number!'], ['Nie dziel przez zero!', 'Do not divide by zero!'],
+PH([['Za duża liczba!', 'Number too big!'], ['Błąd: ', 'Error: '], ['ujemny', 'negative'], ['Notatnik Kapi', "Kapi's notepad"], ['Zapisano!', 'Saved!'], ['Plik pusty', 'Empty file'], ['Dzielenie Kapi', "Kapi's division"], ['Podziel', 'Divide'], ['To nie liczba!', 'Not a number!'], ['Nie dziel przez zero!', 'Do not divide by zero!'],
   ['koniec', 'end'], ['Kapi nie ma tylu pomarańczy!', "Kapi doesn't have that many oranges!"], ['Zostało: ', 'Left: '], ['// zawsze się wykona', '// always runs'], ['// najpierw szczegółowe wyjątki', '// specific exceptions first'], ['// potem ogólny', '// then the general one'],
   ['// using zamknie plik nawet przy błędzie', '// using closes the file even on error'], ['Brak pliku', 'No file'], ['Linii: ', 'Lines: ']]);
 
@@ -56,7 +56,7 @@ CHB({
 private void Przycisk_Click(object sender, RoutedEventArgs e)
 {
     File.AppendAllText(PLIK, pole.Text + "\n");
-    wynik.Text = "Zapisano ✔";
+    wynik.Text = "Zapisano!";
 }
 
 private void Przycisk2_Click(object sender, RoutedEventArgs e)
@@ -89,7 +89,7 @@ using (var r = new StreamReader("p.txt"))
         suma += int.Parse(linia);
 }
 wynik.Text = suma.ToString();`), [['null']], ['ReadLine zwraca null, gdy skończy się plik.', 'ReadLine returns null at the end of the file.'], { expect: '6' }),
-        WK(3, ['Notatnik: przycisk <code>przycisk</code> zapisuje tekst z <code>pole</code> do pliku <code>notatka.txt</code> (nadpisując go) i pokazuje w <code>wynik</code> <code>Zapisano ✔</code>. Przycisk <code>przycisk2</code> wczytuje plik do <code>pole</code>, a gdy pliku nie ma – pokazuje w <code>wynik</code> <code>Brak pliku</code>.', 'Notepad: the <code>button</code> saves the text from <code>box</code> to the file <code>notatka.txt</code> (overwriting it) and shows <code>Saved ✔</code> in <code>result</code>. The <code>button2</code> loads the file into <code>box</code>, and when there is no file – shows <code>No file</code> in <code>result</code>.'],
+        WK(3, ['Notatnik: przycisk <code>przycisk</code> zapisuje tekst z <code>pole</code> do pliku <code>notatka.txt</code> (nadpisując go) i pokazuje w <code>wynik</code> <code>Zapisano!</code>. Przycisk <code>przycisk2</code> wczytuje plik do <code>pole</code>, a gdy pliku nie ma – pokazuje w <code>wynik</code> <code>Brak pliku</code>.', 'Notepad: the <code>button</code> saves the text from <code>box</code> to the file <code>notatka.txt</code> (overwriting it) and shows <code>Saved!</code> in <code>result</code>. The <code>button2</code> loads the file into <code>box</code>, and when there is no file – shows <code>No file</code> in <code>result</code>.'],
           [XNOTE, CSF('', c`private void Przycisk_Click(object sender, RoutedEventArgs e)
 {
     // Twój kod
@@ -102,7 +102,7 @@ private void Przycisk2_Click(object sender, RoutedEventArgs e)
           [XNOTE, CSF('', c`private void Przycisk_Click(object sender, RoutedEventArgs e)
 {
     File.WriteAllText("notatka.txt", pole.Text);
-    wynik.Text = "Zapisano ✔";
+    wynik.Text = "Zapisano!";
 }
 
 private void Przycisk2_Click(object sender, RoutedEventArgs e)
@@ -112,8 +112,8 @@ private void Przycisk2_Click(object sender, RoutedEventArgs e)
     else
         wynik.Text = "Brak pliku";
 }`).replace('using System;', 'using System;\nusing System.IO;')],
-          "ui.click('przycisk2'); if (ui.text('wynik') !== 'Brak pliku') return '«Bez pliku Wczytaj ma pokazać: Brak pliku|Without the file Load should show: No file»'; ui.type('pole', 'Kapi 🦫'); ui.click('przycisk'); if (ui.text('wynik') !== 'Zapisano ✔') return '«Po zapisie pokaż: Zapisano ✔|After saving show: Saved ✔»'; ui.type('pole', ''); ui.click('przycisk2'); if (ui.text('pole') !== 'Kapi 🦫') return '«Wczytaj ma przywrócić zapisany tekst do pola|Load must bring the saved text back into the box»'; ui.type('pole', 'B'); ui.click('przycisk'); ui.type('pole', ''); ui.click('przycisk2'); if (ui.text('pole') !== 'B') return '«Zapis ma nadpisywać plik|Saving must overwrite the file»'; return '';",
-          ['Zapis: <code>File.WriteAllText("notatka.txt", pole.Text);</code>. Odczyt: <code>if (File.Exists(…)) pole.Text = File.ReadAllText(…); else …</code>', 'Save: <code>File.WriteAllText("notatka.txt", box.Text);</code>. Load: <code>if (File.Exists(…)) box.Text = File.ReadAllText(…); else …</code>'], { en: { q: 'Notepad: the <code>button</code> saves the text from <code>box</code> to the file <code>notatka.txt</code> (overwriting it) and shows <code>Saved ✔</code> in <code>result</code>. The <code>button2</code> loads the file into <code>box</code>, and when there is no file – shows <code>No file</code> in <code>result</code>.' } }),
+          "ui.click('przycisk2'); if (ui.text('wynik') !== 'Brak pliku') return '«Bez pliku Wczytaj ma pokazać: Brak pliku|Without the file Load should show: No file»'; ui.type('pole', 'Kapi 123'); ui.click('przycisk'); if (ui.text('wynik') !== 'Zapisano!') return '«Po zapisie pokaż: Zapisano!|After saving show: Saved!»'; ui.type('pole', ''); ui.click('przycisk2'); if (ui.text('pole') !== 'Kapi 123') return '«Wczytaj ma przywrócić zapisany tekst do pola|Load must bring the saved text back into the box»'; ui.type('pole', 'B'); ui.click('przycisk'); ui.type('pole', ''); ui.click('przycisk2'); if (ui.text('pole') !== 'B') return '«Zapis ma nadpisywać plik|Saving must overwrite the file»'; return '';",
+          ['Zapis: <code>File.WriteAllText("notatka.txt", pole.Text);</code>. Odczyt: <code>if (File.Exists(…)) pole.Text = File.ReadAllText(…); else …</code>', 'Save: <code>File.WriteAllText("notatka.txt", box.Text);</code>. Load: <code>if (File.Exists(…)) box.Text = File.ReadAllText(…); else …</code>'], { en: { q: 'Notepad: the <code>button</code> saves the text from <code>box</code> to the file <code>notatka.txt</code> (overwriting it) and shows <code>Saved!</code> in <code>result</code>. The <code>button2</code> loads the file into <code>box</code>, and when there is no file – shows <code>No file</code> in <code>result</code>.' } }),
       ],
     },
     {

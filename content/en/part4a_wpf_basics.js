@@ -42,7 +42,7 @@ Object.assign(TR.les, {
   ex: [
    { wpf: { 'MainWindow.xaml': WIN("Kapi's first window", 250, 400, `    <StackPanel Margin="15">
         <Image Source="kapi.png" Height="100"/>
-        <TextBlock Text="Hi! I'm a WPF window 🪟"
+        <TextBlock Text="Hi! I'm a WPF window"
                    FontSize="20" HorizontalAlignment="Center"/>
         <TextBlock Text="I described this text in XAML" Foreground="Gray"
                    HorizontalAlignment="Center"/>
@@ -86,7 +86,7 @@ Object.assign(TR.les, {
    { wpf: { 'MainWindow.xaml': WIN('Order at Kapi’s', 330, 420, `    <StackPanel Margin="12">
         <Label Content="Guest name:"/>
         <TextBox x:Name="nameBox" Text="Ola" ToolTip="Type a name"/>
-        <CheckBox x:Name="cheese" Content="Extra cheese 🧀" IsChecked="True" Margin="0,8,0,0"/>
+        <CheckBox x:Name="cheese" Content="Extra cheese" IsChecked="True" Margin="0,8,0,0"/>
         <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
             <RadioButton Content="Small" GroupName="size" Margin="0,0,10,0"/>
             <RadioButton Content="Large" GroupName="size" IsChecked="True"/>
@@ -150,15 +150,15 @@ Object.assign(TR.les, {
         <Button Grid.Row="2" Grid.Column="2" Content="=" Margin="2" Background="Orange"/>
     </Grid>`), 'MainWindow.xaml.cs': CSW(CTOR) }, cap: 'A Grid like a game board: 3 rows and 3 columns. The text box takes the whole first row (ColumnSpan="3"), and “0” – two cells.' },
    { wpf: { 'MainWindow.xaml': WIN("Kapi's harbour", 260, 420, `    <DockPanel>
-        <TextBlock DockPanel.Dock="Top" Text="⚓ Kapi's Harbour" FontSize="18" Background="Navy"
+        <TextBlock DockPanel.Dock="Top" Text="Kapi's Harbour" FontSize="18" Background="Navy"
                    Foreground="White" Padding="6"/>
         <StackPanel DockPanel.Dock="Left" Background="LightGray" Width="90">
             <Button Content="Map" Margin="4"/>
             <Button Content="Prizes" Margin="4"/>
         </StackPanel>
         <Canvas Background="LightSkyBlue">
-            <TextBlock Canvas.Left="20" Canvas.Top="20" Text="⛵" FontSize="40"/>
-            <TextBlock Canvas.Left="170" Canvas.Top="90" Text="🏝️" FontSize="50"/>
+            <TextBlock Canvas.Left="20" Canvas.Top="20" Text="" FontSize="40"/>
+            <TextBlock Canvas.Left="170" Canvas.Top="90" Text="" FontSize="50"/>
             <Image Canvas.Left="200" Canvas.Top="20" Source="kapi.png" Width="80"/>
         </Canvas>
     </DockPanel>`), 'MainWindow.xaml.cs': CSW(CTOR) }, cap: 'The DockPanel sticks the title bar to the top and the menu to the left. The Canvas fills the rest, and the ship, the island and Kapi have pixel coordinates.' },
@@ -207,7 +207,7 @@ Object.assign(TR.les, {
    { wpf: { 'MainWindow.xaml': WIN('Orange counter', 230, 360, `    <StackPanel Margin="15">
         <TextBlock x:Name="label" Text="Kapi has 0 oranges" FontSize="18"/>
         <TextBox x:Name="box" Text="Kapi" Margin="0,8" TextChanged="Box_TextChanged"/>
-        <Button Content="Give an orange 🍊" Click="Give_Click" Padding="6"/>
+        <Button Content="Give an orange" Click="Give_Click" Padding="6"/>
         <TextBlock x:Name="echo" Foreground="Gray" Margin="0,8,0,0"/>
     </StackPanel>`), 'MainWindow.xaml.cs': CSW(`        int oranges = 0;
 
@@ -291,7 +291,7 @@ Object.assign(TR.les, {
         ${XH}
         Title="Voyage" Height="200" Width="400" KeyDown="Window_KeyDown">
     <Canvas Background="LightBlue">
-        <TextBlock x:Name="car" Text="🏎️" FontSize="40" Canvas.Left="100" Canvas.Top="60"/>
+        <Rectangle x:Name="car" Width="50" Height="24" Fill="Red" RadiusX="6" RadiusY="6" Canvas.Left="100" Canvas.Top="60"/>
         <TextBlock x:Name="position" Text="100"/>
     </Canvas>
 </Window>`, 'MainWindow.xaml.cs': CSW(CTOR + `
@@ -304,7 +304,7 @@ Object.assign(TR.les, {
         ${XH}
         Title="Voyage" Height="200" Width="400" KeyDown="Window_KeyDown">
     <Canvas Background="LightBlue">
-        <TextBlock x:Name="car" Text="🏎️" FontSize="40" Canvas.Left="100" Canvas.Top="60"/>
+        <Rectangle x:Name="car" Width="50" Height="24" Fill="Red" RadiusX="6" RadiusY="6" Canvas.Left="100" Canvas.Top="60"/>
         <TextBlock x:Name="position" Text="100"/>
     </Canvas>
 </Window>`, 'MainWindow.xaml.cs': CSW(CTOR + `

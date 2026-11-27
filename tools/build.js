@@ -217,6 +217,10 @@ function sealSelfTest(C, S) {
   })));
 }
 if (process.env.DUMP) fs.writeFileSync(process.env.DUMP, JSON.stringify({ pl: PL, en: EN }, null, 1));
+// no emoji in code: real C#/XAML apps in this course use plain text (WPF does not render colour emoji well)
+{ const EMO = /[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}]/u; for (const C of [PL, EN]) for (const ch of C) for (const L of ch.lessons) {
+  const chk = (w, v) => { if (v && EMO.test(typeof v === 'string' ? v : JSON.stringify(v))) P(L.id, `emoji in code (${w}): ` + (typeof v === 'string' ? v : JSON.stringify(v)).match(new RegExp('.{0,30}' + EMO.source + '.{0,10}', 'u'))[0]); };
+  L.ex.forEach((e, i) => chk('ex' + i, e.wpf)); L.tasks.forEach((t, i) => { for (const k of ['code', 'xaml', 'cs', 'start', 'sol', 'fix', 'expect', 'ui']) chk('t' + i + ' ' + k, t[k]); if (t.wout || t.code) chk('t' + i + ' opts', t.opts); }); } }
 // EN leftovers: Polish letters in EN code / options (warning only)
 if (EN.length) { const PLCH = /[ąćęłńóśźżĄĆĘŁŃÓŚŹŻ]/; const warn = []; for (const ch of EN) for (const L of ch.lessons) { const chk = (w, v) => { if (v && PLCH.test(typeof v === 'string' ? v : JSON.stringify(v))) warn.push(`${L.id} ${w}`); };
   L.ex.forEach((e, i) => chk('ex' + i, e.wpf)); L.tasks.forEach((t, i) => { chk('t' + i + ' code', t.code); chk('t' + i + ' opts', t.opts); chk('t' + i + ' sol', t.sol); chk('t' + i + ' start', t.start); chk('t' + i + ' ui', t.ui); }); }
