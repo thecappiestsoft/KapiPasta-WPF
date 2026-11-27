@@ -8,8 +8,8 @@ const HATS = {
     + '<g fill="#111"><rect x="74" y="23.3" width="3" height="3"/><rect x="80" y="23.3" width="3" height="3"/><rect x="86" y="23.3" width="3" height="3"/><rect x="92" y="23.3" width="3" height="3"/><rect x="98" y="23.3" width="3" height="3"/><rect x="104" y="23.3" width="3" height="3"/><rect x="110" y="23.3" width="3" height="3"/></g>'
     + '<path d="M113 26 Q124 26 127 30 L114 30 Z" fill="#b71c1c"/><path d="M70 17 Q92 12 116 16" stroke="#333" stroke-width="2" fill="none"/><circle cx="85" cy="15" r="5" fill="#8fd3ff" stroke="#333" stroke-width="1.8"/><circle cx="99" cy="14.5" r="5" fill="#8fd3ff" stroke="#333" stroke-width="1.8"/><circle cx="83.5" cy="13.5" r="1.4" fill="#fff"/><circle cx="97.5" cy="13" r="1.4" fill="#fff"/></g>',
   // tailor: small beret with a pin cushion (glasses and tape measure are drawn in capy())
-  tailor: '<path d="M74 24 Q76 10 94 10 Q112 11 112 24 Q94 20 74 24 Z" fill="#7e57c2"/><circle cx="93" cy="9.5" r="2.2" fill="#5e35b1"/>'
-    + '<circle cx="106" cy="15" r="5" fill="#e53935"/><path d="M104 11 l-2 -6 M107 11 l1 -6 M109 13 l4 -4" stroke="#9e9e9e" stroke-width="1"/><circle cx="102" cy="5" r="1.2" fill="#ffd54f"/><circle cx="108" cy="5" r="1.2" fill="#4fc3f7"/><circle cx="113" cy="9" r="1.2" fill="#66bb6a"/>'
+  tailor: '<g transform="translate(0,5)"><path d="M74 24 Q76 10 94 10 Q112 11 112 24 Q94 20 74 24 Z" fill="#7e57c2"/><circle cx="93" cy="9.5" r="2.2" fill="#5e35b1"/>'
+    + '<circle cx="106" cy="15" r="5" fill="#e53935"/><path d="M104 11 l-2 -6 M107 11 l1 -6 M109 13 l4 -4" stroke="#9e9e9e" stroke-width="1"/><circle cx="102" cy="5" r="1.2" fill="#ffd54f"/><circle cx="108" cy="5" r="1.2" fill="#4fc3f7"/><circle cx="113" cy="9" r="1.2" fill="#66bb6a"/></g>'
 };
 // tailor: tape measure around the neck + round glasses
 const TAPE = '<path d="M72 49 Q74 66 90 69 Q101 70 106 62" stroke="#ffd54f" stroke-width="4.2" fill="none" stroke-linecap="round"/>'
