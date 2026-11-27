@@ -19,6 +19,8 @@ const TAPE = '<path d="M72 49 Q74 66 90 69 Q101 70 106 62" stroke="#ffd54f" stro
 const GLASSES = '<circle cx="95" cy="40" r="6" fill="rgba(200,230,255,.25)" stroke="#5d4037" stroke-width="1.6"/><path d="M89 39 Q84 36 80 37" stroke="#5d4037" stroke-width="1.4" fill="none"/><path d="M101 39 Q105 38 108 40" stroke="#5d4037" stroke-width="1.4" fill="none"/>';
 // rally: a small chequered scarf
 const SCARF = '<path d="M73 50 Q80 64 96 66 Q104 66 107 60 L109 66 Q100 74 88 72 Q74 68 70 54 Z" fill="#fff" stroke="#111" stroke-width=".8"/><path d="M76 56 L80 60 M82 63 L86 66 M90 67 L94 69 M98 68 L102 67" stroke="#111" stroke-width="2.4"/>';
+// the ear is drawn again over the hat, so it sticks out of the hat (and the pencil sits behind it)
+const EAR = '<ellipse cx="82" cy="27" rx="6.5" ry="5.5" fill="#7a4f31"/><ellipse cx="82" cy="28" rx="3.5" ry="3" fill="#5d3a22"/>';
 function capy(o = {}) {
   const mood = o.mood || 'happy', hat = o.hat === undefined ? (window.S ? S.theme : 'architect') : o.hat;
   const eye = mood === 'happy' ? '<path d="M92 39 q3 -4 6 0" stroke="#2b1a10" stroke-width="2.4" fill="none" stroke-linecap="round"/>'
@@ -39,7 +41,7 @@ function capy(o = {}) {
 <ellipse cx="82" cy="27" rx="6.5" ry="5.5" fill="#7a4f31"/><ellipse cx="82" cy="28" rx="3.5" ry="3" fill="#5d3a22"/>
 ${eye}${tailor ? GLASSES : ''}<ellipse cx="117" cy="46" rx="1.8" ry="2.8" fill="#3b2414"/><ellipse cx="111" cy="46" rx="1.4" ry="2.4" fill="#3b2414"/>
 ${mouth}<circle cx="101" cy="54" r="4.5" fill="#ff8fa3" opacity=".45"/>${tailor ? TAPE : ''}${rally ? SCARF : ''}
-${HATS[hat] || ''}${item}</svg>`;
+${HATS[hat] || ''}${HATS[hat] ? EAR : ''}${item}</svg>`;
 }
 
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
