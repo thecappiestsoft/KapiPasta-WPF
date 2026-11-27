@@ -847,7 +847,7 @@ function sbRun() {
   setTimeout(() => { SB.run = Run.exec(SB.code, SB.stdin, {}, true); S.sbRuns++; checkBadges(); save(); renderMain(); }, 30);
 }
 
-/* ===== KapiStudio: visual WPF designer (CappyCoder WPF, studio/index.html) =====
+/* ===== CappyCoder WPF: visual WPF designer (CappyCoder WPF, studio/index.html) =====
    The designer reads its project from localStorage ('wpf-designer-project') at start, so we hand the files over there
    and read them back after the student is done ("Take the code"). Same origin = same localStorage. */
 const STUDIO_KEY = 'wpf-designer-project';
@@ -860,9 +860,9 @@ function openStudio(files, from) {
   try { localStorage.setItem(STUDIO_KEY, JSON.stringify(proj)); localStorage.setItem('wpf-lang', S.lang); localStorage.setItem('wpf-theme', S.mode); } catch (e) { }
   closeStudio();
   const d = document.createElement('div'); d.className = 'studio-ov'; d.id = 'studio';
-  d.innerHTML = `<div class="studio-bar"><i class="cpy"></i><b>KapiStudio</b><span class="muted">${tr('studioD')}</span><span class="sp"></span>
+  d.innerHTML = `<div class="studio-bar"><i class="cpy"></i><b>CappyCoder WPF</b><span class="muted">(${tr('studioD')})</span><span class="sp"></span>
 ${STUDIO_TASK ? `<button class="btn sm pri" data-act="studiotask">⬇ ${tr('studioTask')}</button>` : ''}<button class="btn sm ${STUDIO_TASK ? '' : 'pri'}" data-act="studioback">⬇ ${tr('studioBack')}</button><button class="btn sm ghost" data-act="studioclose" aria-label="${tr('close')}">✕</button></div>
-<iframe src="studio/index.html?v=1" title="KapiStudio"></iframe>`;
+<iframe src="studio/index.html?v=1" title="CappyCoder WPF"></iframe>`;
   document.body.appendChild(d); S.studioRuns = (S.studioRuns || 0) + 1; checkBadges(); save();
 }
 function studioRead() {
