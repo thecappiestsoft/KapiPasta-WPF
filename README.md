@@ -2,7 +2,7 @@
 
 Aplikacja do nauki **aplikacji okienkowych WPF i C#** z grywalizacją i kapibarą Kapi. Bliźniacza część serii po **KapiPasta - C#** – ta sama kapibara, system XP, odznak, etapów nauki i panelu nauczyciela, ale **wszystkie przykłady i zadania to okna WPF (XAML + code-behind)**, bez aplikacji konsolowych.
 
-Wygląda jak IDE – do wyboru **Visual Studio** albo **Visual Studio Code** (jasny/ciemny motyw przełączany samymi ikonami) – i ma 11 działów, 35 lekcji i 328 zadań (w każdym dziale co najmniej 10 zadań na poziomie Mistrz) (PL + EN, przełącznik PL | EN). Okna uruchamiają się naprawdę, w przeglądarce, w symulatorze **KapiWPF**, a projektant okien **KapiStudio** (CappyCoder WPF) pozwala przeciągać kontrolki z przybornika.
+Wygląda jak IDE – do wyboru **Visual Studio** albo **Visual Studio Code** (jasny/ciemny motyw przełączany samymi ikonami) – i ma 11 działów, 35 lekcji i 448 zadań (w każdym dziale ok. 15 zadań dla Odkrywcy, 15 dla Praktyka i 10+ dla Mistrza) (PL + EN, przełącznik PL | EN). Okna uruchamiają się naprawdę, w przeglądarce, w symulatorze **KapiWPF**, a projektant okien **KapiStudio** (CappyCoder WPF) pozwala przeciągać kontrolki z przybornika.
 
 To statyczna strona: bez serwera, bez bazy i bez kroku budowania w przeglądarce. Wystarczy GitHub Pages.
 
@@ -37,6 +37,7 @@ studio/index.html           ← KapiStudio = CappyCoder WPF (gotowy plik z repoz
 content/pl/w00_helpers.js   ← pomocniki dwujęzycznej treści (CHB, EX, WO, WE, WF, XF, WB, XB, WK, Q, słownik DICT/PH)
 content/pl/w01…w09_*.js     ← działy napisane od razu po polsku i angielsku
 content/pl/w10_trudne.js    ← dodatkowe zadania na poziomie Mistrz (dopisywane funkcją MORE)
+content/pl/w11_wiecej.js    ← dodatkowe zadania na poziomach Odkrywca i Praktyk (MORE)
 content/pl/part4_wpf.js, part5_13…15 ← działy WPF wspólne z KapiPasta - C# (EN w content/en/part4*.js)
 content/pl/z_order.js       ← kolejność działów i ich nazwy/ikony w trzech klimatach
 content/en/zz_themes.js     ← angielskie nazwy działów w klimatach
