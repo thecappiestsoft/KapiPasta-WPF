@@ -4,7 +4,7 @@ const DEF = { onboarded: false, name: '', cls: '', stage: 1, theme: 'architect',
   xp: 0, done: {}, stars: {}, badges: {}, streak: { last: '', n: 0 }, today: { d: '', xp: 0 }, combo: 0, bestCombo: 0, codeRuns: 0, sbRuns: 0, drafts: {}, proofs: {}, time: {}, away: {}, appMs: 0, leaves: 0, leaveMs: 0, created: 0, lastSeen: 0 };
 function lsGet(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }
 function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } }
-let S = Object.assign({}, DEF, lsGet(LS) || {});
+let S = Object.assign(JSON.parse(JSON.stringify(DEF)), lsGet(LS) || {});
 if (!['architect', 'rally', 'tailor'].includes(S.theme)) S.theme = 'architect';
 if (!['vs', 'vscode'].includes(S.ide)) S.ide = 'vs';
 const normStage = v => ([1, 2, 3].includes(+v) ? +v : 1);
@@ -753,7 +753,7 @@ document.addEventListener('click', async e => {
     case 'studiotask': studioToTask(); break;
     case 'studioclose': closeStudio(); break;
     case 'progress': progressModal(); break;
-    case 'resetall': confirmBox(tr('resetQ'), () => { APP.since = 0; APP.out = 0; const keep = { lang: S.lang, mode: S.mode, theme: S.theme, ide: S.ide }; S = Object.assign({}, DEF, keep); window.S = S; save(); V.view = 'welcome'; V.tabs = []; render(); }); break;
+    case 'resetall': confirmBox(tr('resetQ'), () => { APP.since = 0; APP.out = 0; const keep = { lang: S.lang, mode: S.mode, theme: S.theme, ide: S.ide }; S = Object.assign(JSON.parse(JSON.stringify(DEF)), keep); window.S = S; save(); V.view = 'welcome'; V.tabs = []; render(); }); break;
     case 'copy': copyText(el.dataset.src ? document.getElementById(el.dataset.src).textContent : ''); el.textContent = '✔ ' + tr('copied'); break;
     case 'dl': downloadProgress(); break;
     case 'pickfile': document.getElementById(a).click(); break;
