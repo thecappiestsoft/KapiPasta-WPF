@@ -72,22 +72,43 @@ function appTick() {
   if (APP.since) { const until = Math.min(now, APP.lastInput + APP_IDLE); if (until > APP.since) S.appMs = (S.appMs || 0) + (until - APP.since); }
   APP.since = appActive() && now - APP.lastInput < APP_IDLE ? now : 0;
 }
-function appLeft() { appTick(); APP.since = 0; if (APP.out || !S.onboarded) return; APP.out = Date.now(); S.leaves = (S.leaves || 0) + 1; save(); }
-function appBack() { if (!appActive()) return; if (APP.out) { S.leaveMs = (S.leaveMs || 0) + Math.min(Date.now() - APP.out, 4 * 3600 * 1000); APP.out = 0; save(); } APP.lastInput = Date.now(); appTick(); }
+function appLeft() { appTick(); APP.since = 0; if (APP.out || !S.onboarded) return; APP.out = Date.now(); S.leaves = (S.leaves || 0) + 1; save(); liveCounters(); }
+function appBack() {
+  if (!appActive()) return;
+  if (APP.out) {
+    const ms = Math.min(Date.now() - APP.out, 4 * 3600 * 1000); S.leaveMs = (S.leaveMs || 0) + ms; APP.out = 0; save();
+    // Kapi tells the student right away that the exit was recorded
+    const t = AWAY_TASK; AWAY_TASK = null;
+    let msg = tr('kapiLeft', { n: S.leaves || 0, t: fmtDur(ms / 1000) });
+    if (t) msg += '<br>' + tr('awayNote', { n: t.n });
+    kapiSay('👀 ' + msg, 'think'); liveCounters();
+  }
+  APP.lastInput = Date.now(); appTick();
+}
+/* update every counter on screen at once (status bar, start page, profile, task chips) – no re-render, no reload needed */
+function liveCounters() {
+  const set = (sel, txt) => document.querySelectorAll(sel).forEach(e => { e.textContent = txt; });
+  set('[data-cnt=leaves]', String(S.leaves || 0)); set('[data-cnt=apptime]', fmtDur(appSecNow()));
+  set('[data-cnt=away]', String(Object.values(S.away || {}).reduce((x, a) => x + a.n, 0)));
+  const lv = document.getElementById('appleaves'); if (lv) lv.textContent = '🚪 ' + (S.leaves || 0);
+  const tm = document.getElementById('ttimer');
+  if (tm) { const n = awayOf(tm.dataset.id).n; let c = document.getElementById('tawaychip'); if (n) { if (!c) { c = document.createElement('span'); c.id = 'tawaychip'; c.className = 'chip'; c.title = tr('awayLive'); tm.after(c); } c.textContent = '👀 ' + n; } }
+}
 ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach(ev => document.addEventListener(ev, () => { const idle = Date.now() - APP.lastInput >= APP_IDLE; APP.lastInput = Date.now(); if (idle || !APP.since) appTick(); }, { passive: true, capture: true }));
 const appSecNow = () => Math.floor(((S.appMs || 0) + (APP.since ? Math.max(0, Math.min(Date.now(), APP.lastInput + APP_IDLE) - APP.since) : 0)) / 1000);
-setInterval(() => { appTick(); const el = document.getElementById('apptime'); if (el) el.textContent = '🕒 ' + fmtDur(appSecNow()); const lv = document.getElementById('appleaves'); if (lv) lv.textContent = '🚪 ' + (S.leaves || 0); }, 1000);
+setInterval(() => { appTick(); const el = document.getElementById('apptime'); if (el) el.textContent = '🕒 ' + fmtDur(appSecNow()); document.querySelectorAll('[data-cnt=apptime]').forEach(e => { e.textContent = fmtDur(appSecNow()); }); }, 1000);
 setInterval(save, 30000);
 /* leaving the app during a task (other tab, other window, minimised): counted per task and shown to the teacher */
 const AW = { id: null, since: 0 };
+let AWAY_TASK = null; // the task left during the last exit (for Kapi's message)
 function taskOnScreen() { const t = V.view === 'lesson' && V.phase === 'tasks' && typeof curTask === 'function' ? curTask() : null; return t && !(S.done[t.id] && S.done[t.id].ok) ? t : null; }
 function goneAway() {
   if (AW.id) return; const t = taskOnScreen(); timeTick(null); if (!t) return;
-  AW.id = t.id; AW.since = Date.now(); S.away = S.away || {}; const a = S.away[t.id] || (S.away[t.id] = { n: 0, ms: 0 }); a.n++; save();
+  AW.id = t.id; AW.since = Date.now(); S.away = S.away || {}; const a = S.away[t.id] || (S.away[t.id] = { n: 0, ms: 0 }); a.n++; AWAY_TASK = { id: t.id, n: a.n }; save(); liveCounters();
 }
 function cameBack() {
   if (document.hidden || !document.hasFocus()) return;
-  if (AW.id) { const a = (S.away || {})[AW.id]; if (a) a.ms += Math.min(Date.now() - AW.since, 4 * 3600 * 1000); const t = taskOnScreen(); if (t && t.id === AW.id) toast('👀 ' + tr('awayNote', { n: a ? a.n : 1 }), 4000); AW.id = null; save(); }
+  if (AW.id) { const a = (S.away || {})[AW.id]; if (a) a.ms += Math.min(Date.now() - AW.since, 4 * 3600 * 1000); AW.id = null; save(); }
   const t = taskOnScreen(); timeTick(t ? t.id : null);
 }
 document.addEventListener('visibilitychange', () => { if (document.hidden) { goneAway(); appLeft(); } else { cameBack(); appBack(); } });
@@ -444,8 +465,8 @@ ${next ? `<div class="row-btns"><button class="btn pri" data-act="lesson" data-a
  <div class="stat"><div class="l">💎 XP</div><div class="v">${S.xp}</div></div>
  <div class="stat"><div class="l">🔥 ${tr('streak')}</div><div class="v">${S.streak.n}</div></div>
  <div class="stat"><div class="l">🏅 ${tr('badges')}</div><div class="v">${Object.keys(S.badges).length}</div></div>
- <div class="stat" title="${esc(tr('appTimeD'))}"><div class="l">🕒 ${tr('appTime')}</div><div class="v">${fmtDur(appSecNow())}</div></div>
- <div class="stat" title="${esc(tr('appLeavesD'))}"><div class="l">🚪 ${tr('appLeaves')}</div><div class="v">${S.leaves || 0}</div></div>
+ <div class="stat" title="${esc(tr('appTimeD'))}"><div class="l">🕒 ${tr('appTime')}</div><div class="v" data-cnt="apptime">${fmtDur(appSecNow())}</div></div>
+ <div class="stat" title="${esc(tr('appLeavesD'))}"><div class="l">🚪 ${tr('appLeaves')}</div><div class="v" data-cnt="leaves">${S.leaves || 0}</div></div>
 </div>
 <div class="quick">
  <button class="qk" data-act="go" data-a="sandbox"><span class="e">🏖️</span><span><b>${tr('sandbox')}</b><small>${tr('sandboxD')}</small></span></button>
@@ -506,7 +527,7 @@ function taskView(t, ts) {
   const lang = t.lang || 'cs';
   const fn = lang === 'xaml' ? 'MainWindow.xaml' : lang === 'wcs' ? 'MainWindow.xaml.cs' : 'Program.cs';
   const xctx = t.xaml && lang === 'wcs' ? `<details class="xctx"><summary>${fileIco('a.xaml')} MainWindow.xaml <span class="muted">– ${tr('xamlCtx')}</span></summary>${codeBlock(t.xaml, { title: 'MainWindow.xaml', lang: 'xaml' })}</details>` : '';
-  let h = `<div class="task"><div class="qh">${typeChip(t)}<span class="chip">${tr('q', { i: V.ti + 1, n: ts.length })}</span><span class="chip">${'●'.repeat(t.l)}${'○'.repeat(3 - t.l)}</span>${done ? `<span class="chip" style="color:var(--ok)">✔</span>${taskSec(t.id) ? `<span class="chip" title="${esc(tr('timeSpent'))}">⏱ ${fmtDur(taskSec(t.id))}</span>` : ''}` : `<span class="chip ttimer" id="ttimer" data-id="${t.id}" title="${esc(tr('timeLive'))}">⏱ ${fmtDur(liveSec(t.id))}</span>${awayOf(t.id).n ? `<span class="chip" title="${esc(tr('awayLive'))}">👀 ${awayOf(t.id).n}</span>` : ''}`}</div><div class="qt">${t.q}</div>`;
+  let h = `<div class="task"><div class="qh">${typeChip(t)}<span class="chip">${tr('q', { i: V.ti + 1, n: ts.length })}</span><span class="chip">${'●'.repeat(t.l)}${'○'.repeat(3 - t.l)}</span>${done ? `<span class="chip" style="color:var(--ok)">✔</span>${taskSec(t.id) ? `<span class="chip" title="${esc(tr('timeSpent'))}">⏱ ${fmtDur(taskSec(t.id))}</span>` : ''}` : `<span class="chip ttimer" id="ttimer" data-id="${t.id}" title="${esc(tr('timeLive'))}">⏱ ${fmtDur(liveSec(t.id))}</span>${awayOf(t.id).n ? `<span class="chip" id="tawaychip" title="${esc(tr('awayLive'))}">👀 ${awayOf(t.id).n}</span>` : ''}`}</div><div class="qt">${t.q}</div>`;
   if (t.t === 'quiz') {
     h += xctx; if (t.code) h += codeBlock(t.code, { title: fn, lang });
     if (t.inp) h += `<div class="muted" style="font-size:12px">⌨️ stdin: <code>${esc(t.inp.replace(/\n/g, ' ⏎ '))}</code></div>`;
@@ -632,8 +653,8 @@ function profileView() {
   return `<div class="doc"><div class="crumb">// Badges.md</div><div class="banner">${capy({ size: 120 })}<div><h1>${esc(S.name)}</h1><div class="muted">${S.cls ? esc(S.cls) + ' · ' : ''}${tr('st' + S.stage)} · ${tr('level')} ${lv.lv} ${esc(lvTitle(lv.lv))}</div></div></div>
 <h2>📊 ${tr('stats')}</h2><div class="statgrid"><div class="stat"><div class="l">💎 XP</div><div class="v">${S.xp}</div></div><div class="stat"><div class="l">✅ ${tr('tasksDone')}</div><div class="v">${st.okCount}/${total}</div></div>
 <div class="stat"><div class="l">🎯 ${tr('accuracy')}</div><div class="v">${st.okCount ? Math.round(st.first / st.okCount * 100) : 0}%</div></div><div class="stat"><div class="l">🔥 ${tr('bestCombo')}</div><div class="v">${S.bestCombo}</div></div>
-<div class="stat"><div class="l">📅 ${tr('streak')}</div><div class="v">${S.streak.n}</div></div><div class="stat"><div class="l">👀 ${tr('awayCount')}</div><div class="v">${Object.values(S.away || {}).reduce((x, a) => x + a.n, 0)}</div></div><div class="stat"><div class="l">⏱ ${tr('timeSpent')}</div><div class="v">${fmtDur(Object.keys(S.done).filter(id => S.done[id].ok).reduce((x, id) => x + taskSec(id), 0))}</div></div><div class="stat"><div class="l">▶ ${tr('codeRuns')}</div><div class="v">${S.codeRuns}</div></div></div>
-<div class="statgrid" style="margin-top:10px"><div class="stat"><div class="l">🕒 ${tr('appTime')}</div><div class="v">${fmtDur(appSecNow())}</div></div><div class="stat"><div class="l">🚪 ${tr('appLeaves')}</div><div class="v">${S.leaves || 0}${S.leaveMs ? ` <small class="muted">(${fmtDur(S.leaveMs / 1000)})</small>` : ''}</div></div></div>
+<div class="stat"><div class="l">📅 ${tr('streak')}</div><div class="v">${S.streak.n}</div></div><div class="stat"><div class="l">👀 ${tr('awayCount')}</div><div class="v" data-cnt="away">${Object.values(S.away || {}).reduce((x, a) => x + a.n, 0)}</div></div><div class="stat"><div class="l">⏱ ${tr('timeSpent')}</div><div class="v">${fmtDur(Object.keys(S.done).filter(id => S.done[id].ok).reduce((x, id) => x + taskSec(id), 0))}</div></div><div class="stat"><div class="l">▶ ${tr('codeRuns')}</div><div class="v">${S.codeRuns}</div></div></div>
+<div class="statgrid" style="margin-top:10px"><div class="stat"><div class="l">🕒 ${tr('appTime')}</div><div class="v" data-cnt="apptime">${fmtDur(appSecNow())}</div></div><div class="stat"><div class="l">🚪 ${tr('appLeaves')}</div><div class="v"><span data-cnt="leaves">${S.leaves || 0}</span>${S.leaveMs ? ` <small class="muted">(${fmtDur(S.leaveMs / 1000)})</small>` : ''}</div></div></div>
 <p class="muted" style="font-size:12px">ℹ️ ${tr('awayInfo')}</p><h2>📝 ${tr('chapGrades')}</h2><div class="grades">${course().map((ch, i) => `<div><span>${ch.icon[S.theme]} ${i + 1}. ${esc(chName(ch))}</span>${chapGradeHtml(ch, true) || '<span class="muted">—</span>'}</div>`).join('')}</div><h2>🏅 ${tr('badges')}</h2><div class="badges">${list.map(b => `<div class="badge ${b.ok ? '' : 'off'}"><div class="bi">${b.ico}</div><b>${esc(b.n)}</b><small>${esc(b.d)}</small></div>`).join('')}</div>
 <div class="row-btns" style="margin-top:18px"><button class="btn pri" data-act="progress">💾 ${tr('progress')}</button><button class="btn" style="color:var(--bad)" data-act="resetall">🗑️ ${tr('resetProg')}</button></div></div>`;
 }
