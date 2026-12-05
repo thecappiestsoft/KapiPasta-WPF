@@ -438,7 +438,7 @@ function frame(inner) {
   const navBtns = ob ? `<button class="tb-btn ${V.view === 'sandbox' ? 'on' : ''}" data-act="go" data-a="sandbox" title="${tr('sandbox')}">🏖️</button><button class="tb-btn ${V.view === 'profile' ? 'on' : ''}" data-act="go" data-a="profile" title="${tr('profile')}">🏅</button><button class="tb-btn" data-act="progress" title="${tr('progress')}">💾</button><button class="tb-btn ${V.view === 'teacher' ? 'on' : ''}" data-act="go" data-a="teacher" title="${tr('teacher')}">🧑‍🏫</button>` : '';
   const titlebar = `<header class="titlebar">
  <button class="tb-btn menu-btn" data-act="drawer" aria-label="menu">☰</button>
- <button class="tb-logo" data-act="go" data-a="welcome"><span class="lg"><i class="cpy big"></i></span><span class="tb-name">KapiPasta - WPF</span></button>
+ <button class="tb-logo" data-act="go" data-a="welcome"><span class="lg">${logoSvg()}</span><span class="tb-name">KapiPasta - WPF</span></button>
  <nav class="menubar desk-only">${menu}</nav>
  ${S.ide === 'vs' ? `<span class="vs-search desk-only">🔍 ${S.lang === 'pl' ? 'Wyszukaj' : 'Search'} (Ctrl+Q)</span><span class="tb-proj desk-only">${esc(proj)}</span>` : `<span class="vsc-cmd desk-only">🔍 ${esc(proj)}</span>`}
  <span class="tb-sp"></span>
@@ -1089,3 +1089,8 @@ function checkUnlockHash() {
 }
 window.addEventListener('DOMContentLoaded', () => { render(); checkUnlockHash(); });
 window.addEventListener('hashchange', checkUnlockHash);
+
+// App icon (title bar), same artwork as icon.svg / the favicon
+function logoSvg() {
+  return `<svg viewBox="0 0 100 100" width="22" height="22" aria-hidden="true"><rect x="4" y="4" width="92" height="92" rx="20" fill="#1f2937"/><rect x="11" y="10" width="42" height="38" rx="5" fill="#2563eb"/><rect x="11" y="10" width="42" height="9" rx="5" fill="#1e40af"/><rect x="11" y="15" width="42" height="4" fill="#1e40af"/><circle cx="47" cy="14.5" r="1.6" fill="#fff"/><circle cx="42" cy="14.5" r="1.6" fill="#fff"/><text x="32" y="40" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="15" fill="#fff" text-anchor="middle">WPF</text><g stroke="#cbd5e1" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M64 16 L57 23 L64 30"/><path d="M80 16 L87 23 L80 30"/><path d="M75 13 L69 33"/></g><g transform="translate(42 58)"><ellipse cx="18" cy="19" rx="16" ry="10" fill="#b98258"/><ellipse cx="26" cy="13" rx="9" ry="8" fill="#b98258"/><rect x="27" y="8" width="14" height="13" rx="6" fill="#a3714b"/><ellipse cx="22" cy="6" rx="3" ry="2.6" fill="#7a4f31"/><circle cx="28" cy="11.5" r="1.7" fill="#2b1a10"/></g></svg>`;
+}
